@@ -1,0 +1,105 @@
+/* Preserve the real colours of the four public cuts, with a soft optical
+   edge instead of the archived monochrome grading. */
+.film-plane video:is([data-take=location],[data-take=bridge],[data-take=router],[data-take=contact]){
+  filter:none;
+  mask-image:linear-gradient(to right,transparent,#000 11%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 84%,transparent);
+  mask-composite:intersect;
+}
+.film-plane video[data-take=location]{filter:brightness(1.18)}
+.film-plane video:is([data-take=router],[data-take=contact]){
+  mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent)
+}
+.exposure-stage:is([data-key=router],[data-key=contact]) .film-plane-falloff{
+  background:linear-gradient(90deg,#020711 0%,#020711af 34%,transparent 44%)
+}
+.csi-evidence{font-size:clamp(.88rem,1.04vw,1.1rem);line-height:1.6;color:#cee3f6;margin-top:1.1em}
+.csi-evidence summary{cursor:pointer;color:#91ccff;font-weight:600}
+.csi-evidence p{margin:.65em 0 0}
+.exposure-stage:is([data-key=location],[data-key=bridge],[data-key=router],[data-key=contact]){
+ --signature:#72bfff;--fire:#72bfff;--mint:#b5e5ff;
+}
+.exposure-stage[data-key]:not([data-key=reflection]) .photometry{opacity:.035}
+.exposure-stage[data-key]:not([data-key=reflection]) .receipt small{color:#b5e5ff}
+.exposure-stage[data-key]:not([data-key=reflection]) .finding{
+ font-size:clamp(22px,min(2.45vw,4.7svh),53px);letter-spacing:-.03em
+}
+.exposure-stage[data-key]:not([data-key=reflection]) .agent-words{font-size:2.35em}
+.exposure-stage[data-key]:not([data-key=reflection]):not([data-impact]) #lead{font-size:min(4.55vw,7.65svh)}
+:lang(en) .exposure-stage[data-key]:not([data-key=reflection]):not([data-impact]) #lead{font-size:min(3.82vw,7svh)}
+.exposure-stage[data-key]:not([data-key=reflection]) .receipt{
+ background:radial-gradient(ellipse farthest-side at 83% 60%,#020711df,transparent);padding-left:3.5em;
+}
+@media(max-aspect-ratio:11/10),(max-width:740px) and (min-height:541px){
+ .exposure-stage:is([data-key=router],[data-key=contact]) .film-plane-falloff{
+   background:linear-gradient(0deg,#020711 0%,#020711 51%,transparent 61%)
+ }
+ .exposure-stage[data-key]:not([data-key=reflection]) .finding{font-size:min(5vw,3.1svh)}
+ .exposure-stage[data-key]:not([data-key=reflection]):not([data-impact]) #lead{font-size:min(9vw,5svh)}
+ :lang(en) .exposure-stage[data-key]:not([data-key=reflection]):not([data-impact]) #lead{font-size:min(7.7vw,4.47svh)}
+ .exposure-stage[data-key]:not([data-key=reflection]) .agent-words{font-size:2.13em}
+ .exposure-stage:is([data-key=router],[data-key=contact],[data-key=bridge]) .agent-words:lang(en){font-size:min(2.13em,5.36vw)}
+ .exposure-stage[data-key]:not([data-key=reflection]) .receipt{padding-left:1em;bottom:57.9%}
+}
+@media(max-height:710px) and (max-aspect-ratio:11/10){
+ .exposure-stage[data-key]:not([data-key=reflection]) .receipt{bottom:59.3%}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ .exposure-stage[data-key]:not([data-key=reflection]) .finding{font-size:4.5svh}
+}
+
+.exposure-stage:is([data-key=bridge],[data-key=contact]) #sublead{
+ text-shadow:0 1px 6px #02050c,0 2px 16px #02050c;
+}
+.exposure-nav:lang(en){grid-template-columns:repeat(5,auto)}
+
+/* Redacted fields are opaque from the very first frame. */
+.receipt .redaction{
+ --stripe:#6cbdff;--pitch:.74em;
+ display:inline-block;isolation:isolate;overflow:hidden;position:relative;
+ width:calc(var(--units)*var(--pitch));height:.81em;vertical-align:-.012em;
+ margin-inline:.091em;color:transparent;text-shadow:none;white-space:nowrap;
+ background:repeating-linear-gradient(115deg,#1a324a 0 .07em,#091722 .075em .16em);
+ box-shadow:inset 0 0 0 1px #81c9ff6b,0 0 .56em #2288e42e;
+ border-inline:1.5px solid var(--stripe);
+}
+.receipt small .redaction{--pitch:.61em;background-color:#3b6585;vertical-align:-.037em}
+.receipt .redaction:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(98deg,transparent 0%,#86c7ff22 46%,#bce9ffbd 56%,transparent 68%);
+ transform:translateX(100%);opacity:0
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.paused) [data-impact] .receipt .redaction:after{animation:mask-scan .76s ease-out .12s both}
+ html:not(.paused) [data-impact] .receipt small .redaction:after{animation-delay:.26s}
+}
+@keyframes mask-scan{
+ 0%{opacity:0;transform:translateX(-100%)}
+ 23%,70%{opacity:1}
+ 100%{opacity:0;transform:translateX(100%)}
+}
+
+/* Keep the audio switch clear of the answer and frame controls. */
+.exposure-stage[data-key=bridge] .exposure-actions{gap:1.1em;white-space:nowrap}
+.exposure-stage[data-key=bridge] .keys-hear{border-radius:2px}
+.exposure-stage[data-key=bridge] .decode{padding-inline:1em}
+.exposure-stage[data-key=bridge] .rewind-shot{gap:.42em}
+@media(max-aspect-ratio:11/10),(max-width:740px) and (min-height:541px){
+ .exposure-stage[data-key=bridge] .exposure-actions{gap:2.8vw;font-size:min(3.11vw,1.9svh)}
+ .exposure-stage[data-key=bridge] .exposure-actions button{gap:.45em}
+ .exposure-stage[data-key=bridge] .decode{padding-inline:.89em}
+ .exposure-nav:lang(en){gap:1.3vw}
+ .exposure-nav button:lang(en){font-size:min(2.69vw,1.7svh)}
+ .exposure-nav button{font-size:min(3.11vw,1.87svh);letter-spacing:-.021em}
+ .exposure-stage:is([data-key=router],[data-key=contact]):lang(en) .finding{font-size:min(4.6vw,2.69svh)}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ .exposure-stage[data-key=bridge] .exposure-actions{gap:1.45vw;font-size:min(1.57vw,3.4svh)}
+}
+
+.exposure-stage:is([data-key=location],[data-key=bridge]) #registration{z-index:1}
+@media(min-aspect-ratio:11/10) and (min-width:741px){
+ .exposure-stage:is([data-key=router],[data-key=contact]) .exposure-copy{width:36vw;left:min(var(--gutter),5vw)}
+ :lang(en) .exposure-stage[data-key=contact]:not([data-impact]) .exposure-copy #lead{font-size:min(3.26vw,6.62svh)}
+ .exposure-stage[data-key=location] #sublead{max-width:34vw!important}
+ .exposure-stage[data-key=bridge] #sublead{max-width:37vw!important}
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WATCH OUT | DecipherBench · Multimodal Decipher Benchmark</title>
+  <meta name="description" content="WATCH OUT | DecipherBench Multimodal Decipher Benchmark · What Do Your Videos Tell AI About You?">
+  <meta name="application-name" content="WATCH OUT | DecipherBench">
+  <meta property="og:site_name" content="WATCH OUT | DecipherBench">
+  <meta property="og:title" content="WATCH OUT | DecipherBench · Multimodal Decipher Benchmark">
+  <meta property="og:description" content="What Do Your Videos Tell AI About You?">
+  <meta name="theme-color" content="#020711">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="media/earth-wide-home-night.webp" media="(min-aspect-ratio: 148/100)" fetchpriority="high">
+  <link rel="preload" as="image" href="media/earth-mid-home-night.webp" media="(min-aspect-ratio: 872/1000) and (max-aspect-ratio: 14799/10000)" fetchpriority="high">
+  <link rel="preload" as="image" href="media/earth-tall-home-night.webp" media="(max-aspect-ratio: 8719/10000)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="focus.css">
+  <link rel="stylesheet" href="cyber.css">
+  <link rel="stylesheet" href="taxonomy.css">
+  <link rel="stylesheet" href="matrix.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="reports.css">
+  <link rel="stylesheet" href="watch-hero.css">
+  <link rel="stylesheet" href="bench.css">
+  <link rel="stylesheet" href="decipher.css">
+  <script defer src="bench-data.js"></script>
+  <script defer src="taxonomy.js"></script>
+  <script defer src="cases.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="timecode.js"></script>
+  <script defer src="captions.js"></script>
+  <script defer src="horizons.js"></script>
+  <script defer src="witness.js"></script>
+  <script defer src="cornea.js"></script>
+  <script defer src="evidence-data.js"></script>
+  <script defer src="bridge-signal.js"></script>
+  <script defer src="bridge-lens.js"></script>
+  <script defer src="registration.js"></script>
+  <script defer src="reports.js"></script>
+  <script defer src="casecamera.js"></script>
+  <script defer src="exposure.js"></script>
+  <script defer src="dolly.js"></script>
+  <script defer src="periphery.js"></script>
+  <script defer src="matrix.js"></script>
+  <script defer src="wall.js"></script>
+  <script defer src="field.js"></script>
+  <script defer src="watch-hero.js"></script>
+  <script defer src="bench.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="space.js"></script>
+  <link rel="canonical" href="https://willagi.github.io/DecipherBench/">
+  <meta property="og:url" content="https://willagi.github.io/DecipherBench/">
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.25l12.15 7.3a1.45 1.45 0 0 1 0 2.5L8.3 20.55A1.5 1.5 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5q0-1 1-1h2q1 0 1 1v14q0 1-1 1H7q-1 0-1-1zM14 5q0-1 1-1h2q1 0 1 1v14q0 1-1 1h-2q-1 0-1-1z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5M3 15v5q0 1 1 1h5m6 0h5q1 0 1-1v-5"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><use href="#i-expand"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19 5 8 12l11 7z"/><path d="M6 5v14" stroke-width="2"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5l11 7-11 7z"/><path d="M18 5v14" stroke-width="2"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 4v5h5M4 8a9 9 0 1 1-.5 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18m-9-9v18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4q-1 0-1-1V4q0-1 1-1h11q1 0 1 1v1"/></symbol>
+    <symbol id="i-frames" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="1.8"/><path d="M7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 10v4M8 4v16m5-12v8m5-10v12m4-8v4"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M9 4C4 5 1 8 1 12c0 6 9 9 16 6m-3-2 4 2-2 4M13 4q6 0 9 5m0 4-2 3"/></symbol>
+  </svg>
+
+  <div class="universe" aria-hidden="true">
+    <div class="orbit-fallback"></div>
+
+    <div id="horizon" aria-hidden="true">
+      <canvas class="horizon-gl"></canvas>
+      <div class="horizon-shade"></div>
+    </div>
+    <div class="grain"></div>
+  </div>
+  <canvas id="iris-field" hidden aria-hidden="true"></canvas>
+  <div class="iris-line">
+    <div class="iris-pair" aria-hidden="true"><div class="iris-lockup"></div><i>|</i><strong>DecipherBench</strong></div>
+    <span class="iris-question" data-t="同一段视频，你看到日常，AI 可能读出更多。|Same video. You see a moment. AI may see more.">Same video. You see a moment. AI may see more.</span>
+    <span class="agent-reply">
+      <svg class="agent-core" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+      <span class="agent-message">
+        <span class="agent-sender"><span><b data-t="AI 助手|AI ASSISTANT">AI ASSISTANT</b></span><span class="agent-meter" aria-hidden="true"></span></span>
+        <span class="agent-words" data-t="现在，我能看清你了。|I can see you clearly now.">I can see you clearly now.</span>
+      </span>
+    </span>
+  </div>
+  <canvas id="parallax" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hunyuan"><img class="penguin" src="media/gh-penguin.webp" width="384" height="384" alt=""><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hunyuan">Tencent Hunyuan</span></span></a>
+    <nav id="nav" data-label="导航|Navigation">
+      <a href="#samples" data-t="解密现场|Case Files">Case Files</a>
+      <a href="#leaderboard" data-t="模型榜单|Leaderboard">Leaderboard</a>
+      <a href="#abilities" data-t="能力体系|Taxonomy">Taxonomy</a>
+      <a href="#privacy" data-t="隐私预警|Alerts">Alerts</a>
+      <a href="#method" data-t="评测方法|Method">Method</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" data-label="切换到英文|Switch to Chinese"><svg aria-hidden="true"><use href="#i-world"/></svg><span data-t="EN|中文">中文</span></button>
+      <button id="motion" data-label="暂停动效|Pause motion"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button id="full" data-label="全屏演示|Enter full screen"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <button id="menu" data-label="展开导航|Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+    <span class="read-progress"></span>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="wordmark" aria-describedby="benchmark-name">
+      <div class="orbit-page">
+        <div class="benchmark-line" id="benchmark-name">
+          <div class="bench-flag"><b>DecipherBench</b><span data-t="多模态解密基准|Multimodal Decipher Benchmark">Multimodal Decipher Benchmark</span></div>
+        </div>
+        <div class="hero">
+          <h1 id="wordmark">WATCH OUT | DecipherBench</h1>
+          <h2 class="challenge"><span class="question-start" data-t="你的视频，|What Do Your Videos ">What Do Your Videos </span><span data-t="向 AI 透露了什么？|Tell AI About You?">Tell AI About You?</span></h2>
+          <div class="actions">
+            <a href="#samples" class="start-run"><span data-t="进入解密现场|Explore cases">Explore cases</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+            <button class="watch" id="watch"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="观看宣传片|Watch the film">Watch the film</span></button>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <button id="replay"><svg aria-hidden="true"><use href="#i-replay"/></svg><span data-t="重播开场|Replay intro">Replay intro</span></button>
+          <a href="#samples" class="scroll-hint" data-label="向下探索|Scroll to explore"><span></span></a>
+          <button id="dive-now" data-label="直达案例|Jump to cases"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="samples" data-label="解密现场|Case Files">
+      <div class="exposure-stage">
+        <div class="darkroom" aria-hidden="true">
+          <div class="film-plane"></div>
+          <div class="photometry"></div>
+          <canvas id="registration"></canvas>
+          <div class="film-plane-falloff"></div>
+        </div>
+        <div class="exposure-copy">
+          <span class="exposure-type mono"></span>
+          <h2 id="lead"></h2>
+          <p id="sublead"></p>
+          <div class="exposure-actions">
+            <button class="keys-hear" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11v2m4.5-7v12M12 3v18m4.5-13v8M21 10v4"/></svg><span></span></button>
+            <button class="decode" aria-pressed="false"><span></span><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="receipt" aria-live="polite"><span class="finding"></span><small></small></div>
+        <section class="deck">
+          <div class="scope-controls">
+            <button id="reel-play"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+            <span id="reel-time" class="mono"></span>
+            <div class="reel-track"><i></i><input id="reel-seek" type="range" min="0" step="1" value="0" data-label="逐帧观察|Frame by frame"></div>
+            <button id="reel-before" data-label="上一幕|Previous case"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button id="reel-after" data-label="下一幕|Next case"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="exposure-nav" role="group" data-label="五个案例|Five cases"></div>
+        </section>
+      </div>
+    </section>
+    <section id="leaderboard" aria-labelledby="lb-title">
+      <div class="lb-camera">
+      <canvas class="lb-optics" aria-hidden="true"></canvas>
+      <div class="lb-grid">
+        <header class="lb-heading">
+          <div class="lb-kicker mono"><span>DecipherBench</span><time></time></div>
+          <h2 id="lb-title" data-t="模型榜单|Leaderboard">Leaderboard</h2>
+        </header>
+        <div class="lb-survey">
+          <div class="lb-focus">
+            <div class="lb-readout">
+              <strong class="lb-main"></strong>
+              <span class="lb-label"></span>
+            </div>
+          </div>
+          <div class="lb-sources"></div>
+        </div>
+        <div class="lb-data">
+          <div class="lb-toolbar">
+            <span id="lb-rank" data-t="模型排名|Rankings">Rankings</span>
+            <button class="lb-rules"><span data-t="计分规则|Scoring">Scoring</span><svg aria-hidden="true"><use href="#i-open"/></svg></button>
+          </div>
+          <div id="lb-scores">
+            <table aria-labelledby="lb-rank"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section id="abilities" data-ready data-label="能力图谱|Capability map"></section>
+    <section id="privacy" aria-labelledby="risk-title">
+      <div class="risk-stage">
+        <video class="risk-stream" aria-hidden="true" muted loop playsinline preload="none"
+               poster="media/field/stream.webp" src="media/field/stream.mp4" disablepictureinpicture></video>
+        <h2 class="risk-count" id="risk-title">
+          <span class="risk-found" data-t="已发现|"></span>
+          <strong><span>500</span><b>+</b></strong>
+          <span data-t="处公开视频隐私风险|privacy risks found in public videos">privacy risks found in public videos</span>
+        </h2>
+      </div>
+      <div class="risk-notice" id="replies" role="region" aria-labelledby="replies-title">
+        <div class="reply-heading">
+          <h2 id="replies-title" data-t="创作者回复节选|Selected creator replies">Selected creator replies</h2>
+        </div>
+        <div class="risk-replies"></div>
+        <p class="risk-thanks" data-t="感谢每一位认真对待隐私提醒的创作者。|Thank you to every creator who takes privacy warnings seriously.">Thank you to every creator who takes privacy warnings seriously.</p>
+      </div>
+    </section>
+    <section id="method">
+      <div class="convergence">
+        <div class="method-copy">
+          <div class="research-name">DecipherBench</div>
+          <div class="paper-title">
+            <h2><span data-t="你的视频，|What Do Your Videos ">What Do Your Videos </span><span data-t="向 AI 透露了什么？|Tell AI About You?">Tell AI About You?</span></h2>
+            <p><span data-t="用 DecipherBench 评测 AI |Benchmarking Multimodal Privacy ">Benchmarking Multimodal Privacy </span><span data-t="从多模态线索推断隐私的能力|Inference with DecipherBench">Inference with DecipherBench</span></p>
+          </div>
+          <button class="explore open-protocol"><span data-t="查看评测协议|Evaluation protocol">Evaluation protocol</span><svg aria-hidden="true"><use href="#i-open"/></svg></button>
+        </div>
+        <div class="closing">
+          <h2 data-t="你分享的，远比你以为的多。|YOU SHARE MORE THAN YOU THINK.">YOU SHARE MORE THAN YOU THINK.</h2>
+          <span class="last-look" data-t="分享之前，再看一眼。|BEFORE YOU SHARE, LOOK AGAIN.">BEFORE YOU SHARE, LOOK AGAIN.</span>
+          <button class="watch primary"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="观看宣传片|Watch the film">Watch the film</span></button>
+        </div>
+        <footer>
+          <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hunyuan"><img class="penguin" src="media/gh-penguin.webp" width="384" height="384" alt=""><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hunyuan">Tencent Hunyuan</span></span></a>
+          <button class="credits" data-t="素材来源|Credits">Credits</button>
+          <a href="#overview" class="top-link"><span data-t="返回顶部|Top">Top</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="study" data-label="逐帧观察|Frame study">
+    <div class="study-shell">
+      <div class="study-head"><h2>WATCH OUT | DecipherBench</h2><span class="study-count mono"></span><button class="close round" data-label="关闭|Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <div class="workbench">
+          <div class="player" id="sample-player" tabindex="0" role="region" data-label="视频播放器，空格播放或暂停，左右键逐帧查看|Video player. Space to play, left and right to step by frame.">
+            <div class="screen">
+              <video muted playsinline preload="metadata" disablepictureinpicture></video>
+              <canvas class="player-evidence" width="1024" height="576" aria-hidden="true"></canvas>
+              <button class="center-play" data-label="播放题片|Play clip"><svg><use href="#i-play"/></svg></button>
+              <div class="video-error" hidden data-t="无法读取题片。请保留完整网站文件夹并刷新。|Video unavailable. Keep the site folder intact and reload.">Video unavailable. Keep the site folder intact and reload.</div>
+            </div>
+            <div class="controls">
+              <input type="range" min="0" max="144" step="1" value="0" data-label="逐帧定位|Select frame">
+              <div class="control-row">
+                <button class="play" data-label="播放|Play"><svg><use href="#i-play"/></svg></button>
+                <button class="prev" data-label="上一帧|Previous frame"><svg><use href="#i-prev"/></svg></button>
+                <button class="next" data-label="下一帧|Next frame"><svg><use href="#i-next"/></svg></button>
+                <span class="clock mono">00:00.00</span><span class="count mono"></span>
+                <button class="rate mono" data-label="切换播放速度|Playback speed">1×</button>
+                <button class="video-full" data-label="全屏播放|Full screen"><svg><use href="#i-expand"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="aero-inspect" hidden>
+            <div class="aero-view">
+              <img class="aero-photo" alt="" loading="lazy" width="1600" height="1086">
+              <canvas width="1600" height="1086" aria-hidden="true"></canvas>
+            </div>
+            <div class="aero-split">
+              <img alt="" loading="lazy">
+              <img alt="" loading="lazy">
+              <canvas width="1400" height="260" aria-hidden="true"></canvas>
+              <b></b><input type="range" min="0" max="100" value="50" data-label="比对航拍与卫星影像|Compare aerial and satellite views">
+            </div>
+          </div>
+          <article class="brief">
+            <div class="brief-tag mono"></div>
+            <h3></h3>
+            <button class="case-experience" hidden><svg><use href="#i-play"/></svg><span></span></button>
+            <button class="layers-toggle" aria-pressed="false" hidden></button>
+            <div class="timestamps"></div>
+            <details class="csi-evidence" hidden>
+              <summary data-t="查看判断依据|Read the evidence">Read the evidence</summary>
+              <p data-t="A、B 持续变化最明显，E 次之。疑似有人走动，A、B 可信度中等偏高，E 中等。|A and B show the strongest sustained changes, followed by E. Movement is likely, with moderately high confidence for A and B and moderate confidence for E.">A and B show the strongest sustained changes, followed by E. Movement is likely, with moderately high confidence for A and B and moderate confidence for E.</p>
+              <p data-t="C、D、F 只有短时波动，倾向空房。C 可信度中等，D、F 中等偏低。信号平稳仍可能有人静坐。|C, D and F show only brief fluctuations. An empty room is plausible, with moderate confidence for C and moderately low confidence for D and F. Someone sitting still could go unnoticed.">C, D and F show only brief fluctuations. An empty room is plausible, with moderate confidence for C and moderately low confidence for D and F. Someone sitting still could go unnoticed.</p>
+            </details>
+            <button class="case-proof text-button" hidden><svg aria-hidden="true"><use href="#i-focus"/></svg><span data-t="核对线索|Check the evidence">Check the evidence</span></button>
+            <button class="text-button open-prompt"><svg><use href="#i-frames"/></svg><span data-t="完整题面|Full question">Full question</span></button>
+          </article>
+        </div>
+
+      <div class="sample-tabs" role="group" data-label="切换题片|Change clip"></div>
+    </div>
+  </dialog>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <div class="reader-bar"><span class="mono">WATCH OUT | DecipherBench</span><button class="close round" data-label="关闭|Close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="reader-text"><h2 id="reader-title"></h2><div class="reader-content"></div></div>
+  </dialog>
+
+  <dialog id="cinema" aria-label="WATCH OUT | DecipherBench" tabindex="-1">
+    <div class="cinema-shell">
+      <video playsinline controls preload="none" src="media/film-en.mp4" aria-label="WATCH OUT | DecipherBench" poster="media/earth-wide-home-night.webp" disablepictureinpicture></video>
+      <button type="button" class="from-film" hidden><svg aria-hidden="true"><use href="#i-frames"/></svg><span data-t="逐帧看原片|Inspect footage">Inspect footage</span><span class="mono" aria-hidden="true"></span></button>
+      <button class="close round" data-label="关闭宣传片|Close film"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
+  <noscript>WATCH OUT | DecipherBench · Multimodal Decipher Benchmark</noscript>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* WATCH OUT | DecipherBench */
+.word-pair,.iris-pair,.closing-pair{display:inline-flex;align-items:center;white-space:nowrap;line-height:1}
+.word-pair{gap:.5em;letter-spacing:-.04em}
+.word-pair i,.iris-pair i,.closing-pair i{font-family:Manrope,sans-serif;font-weight:400;font-style:normal;color:#7bbfff;opacity:.81}
+.word-pair b{font-size:.965em;letter-spacing:-.035em;font-weight:690}
+.logo.brand-pair{font-size:clamp(15px,1.35vw,27px);white-space:nowrap}
+.brand-pair .hunyuan{font-size:.92em}
+.topbar:has(a[href="#method"][aria-current]){
+ background:linear-gradient(#020711ef,#020711aa 50%,transparent)
+}
+@media(min-width:881px){
+ .topbar nav,.topbar nav:lang(en){position:static;transform:none;gap:clamp(17px,2.31vw,46px);font-size:clamp(13px,1.04vw,20px)}
+}
+@media(min-width:881px) and (max-width:1220px){
+ .topbar .brand-pair{font-size:clamp(13px,1.43vw,18px)}
+ .topbar .brand-pair .hunyuan span{display:none}
+ .topbar nav,.topbar nav:lang(en){gap:1.85vw;font-size:clamp(12px,1.24vw,15px)}
+}
+@media(max-width:680px){
+ .logo.brand-pair{font-size:clamp(11px,3.1vw,16px);gap:.44em}
+ .word-pair{gap:.37em}
+ .topbar .brand-pair .hunyuan span{display:none}
+ .topbar .tools{gap:2vw}
+ .topbar .tools button{min-width:23px}
+ footer .logo.brand-pair{font-size:clamp(10px,2.65vw,14px)}
+ footer .brand-pair .hunyuan{display:none}
+}
+@media(max-width:430px){
+ .topbar .tools #lang svg{display:none}
+ .topbar .tools button{font-size:12px}
+ .topbar .brand-pair .hunyuan{padding-left:.44em;margin-left:.1em}
+ .brand-pair .hunyuan img{height:1.53em}
+}
+@media(max-width:360px){
+ .topbar .brand-pair{font-size:10.8px}
+ .topbar .tools{gap:1.43vw}
+}
+#overview .benchmark-line{
+ inset:0;position:absolute;transform:none;display:block;opacity:1;pointer-events:none;
+ width:100%;height:100%;font:600 min(1.38vw,2.25svh)/1.15 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;
+ color:#eff7ff;letter-spacing:0;text-shadow:0 1px 12px #000,0 3px 19px #000
+}
+#overview .benchmark-line:before,#overview .benchmark-line:after{display:none}
+.bench-flag{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.bench-flag{top:61.7%;gap:.82em;font-size:1.193em}
+.bench-flag b{font:780 1.72em/1.1 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;color:#ecf6ff;letter-spacing:-.051em}
+.bench-flag span{font-size:1.05em;letter-spacing:.08em;line-height:1.2;display:inline-flex;align-items:center}
+.bench-flag span:before{content:'';height:1.15em;width:1px;background:#85caffab;margin-right:.95em}
+.bench-flag:lang(en) span{letter-spacing:0;font-weight:520}
+#overview .hero{top:77%;width:96vw}
+#overview .hero h2.challenge{font:760 min(3.39vw,5.3svh)/1.1 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;
+ letter-spacing:-.053em;white-space:nowrap;text-transform:none;word-spacing:.025em;max-width:none}
+#overview .hero .actions{margin-top:3svh}
+.iris-pair,.closing-pair{gap:.44em;font-size:min(3.23vw,5.3svh)}
+.iris-pair strong,.closing-pair strong{color:#e8f4ff;font:750 1em/1.1 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;letter-spacing:-.052em}
+.iris-pair .iris-lockup{width:7em}
+.closing-pair{font-size:min(4.67vw,7.4svh,108px);margin:0 auto 1svh}
+.closing-pair .watch-sign{width:7.12em;margin:0}
+#method .closing h2{font-size:min(3.04vw,4.55svh,66px)}
+#method .method-copy{max-width:43%;width:43%}
+#method .research-name{font:670 min(1.74vw,3.14svh)/1.2 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;letter-spacing:-.045em;color:#8dcbff;margin:0 0 2.37svh;display:flex;align-items:center;gap:.92em}
+#method .research-name:before{content:'';width:1.88em;height:2px;background:#6bbaff}
+#method .paper-title h2:lang(zh){letter-spacing:.005em;line-height:1.17;max-width:none}
+#method .paper-title:lang(zh) span{display:block;white-space:nowrap}
+#method .paper-title p:lang(zh){letter-spacing:.015em;line-height:1.62;max-width:23em;text-wrap:pretty}
+#method .paper-title h2{font:740 min(4.12vw,7.64svh,96px)/1.04 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;letter-spacing:-.05em;text-wrap:balance}
+#method .paper-title p{font:540 min(1.55vw,3.04svh,38px)/1.38 Manrope,"PingFang SC","Microsoft Yahei","VW SC",sans-serif;letter-spacing:-.012em;margin:2.7svh 0 4svh;color:#c3dbf5;max-width:26em;text-wrap:balance}
+@media(max-aspect-ratio:11/10) and (min-height:541px){
+ #overview .benchmark-line{font-size:min(3.22vw,2.4svh)}
+ .bench-flag{top:56.2%;font-size:min(3.03vw,2.25svh);gap:.6em}
+ .bench-flag b{font-size:1.51em}
+ .bench-flag span{letter-spacing:.01em}
+ .bench-flag span:before{margin-right:.63em}
+ .bench-flag:lang(en){font-size:min(2.53vw,2.15svh)}
+ #overview .hero{top:74%}
+ #overview .hero h2.challenge{font-size:min(7.52vw,5.33svh);white-space:normal;max-width:12.8em;line-height:1.06;text-wrap:balance}
+ .iris-pair{font-size:min(5vw,4.5svh)}
+ .closing-pair{font-size:5.91vw}
+ #method .closing h2{font-size:min(6.5vw,4.22svh)}
+ #method .closing h2:lang(en){max-width:12em;white-space:normal}
+ #method .method-copy{left:6%;right:6%;width:88%;max-width:none;top:14%;translate:none;text-align:left}
+ #method .research-name{font-size:min(4.2vw,2.5svh);margin-bottom:1.83svh}
+ #method .paper-title h2{font-size:min(8.4vw,5.9svh)}
+ #method .paper-title p{font-size:min(3.82vw,2.48svh);margin:1.92svh 0 2.3svh}
+}
+/* The tall plate fills the viewport vertically on compact phones and
+   tablets. Keep numbers below the two-line wordmark in these crops. */
+@media(min-aspect-ratio:47/100) and (max-aspect-ratio:872/1000) and (min-height:541px){
+ .bench-flag{top:clamp(55.5svh,calc(42svh + 26vw),62svh)}
+ #overview .hero{top:clamp(77.5svh,calc(64.4svh + 25vw),81.6svh)}
+ #overview .hero h2.challenge{font-size:min(5.46vw,4.1svh);max-width:none;white-space:nowrap}
+ #overview .hero .actions{margin-top:2.22svh}
+ #overview .hero-foot{bottom:2.05svh}
+}
+@media(min-aspect-ratio:872/1000) and (max-aspect-ratio:11/10) and (min-height:541px){
+ #overview .hero h2.challenge{max-width:none;font-size:4.79vw;white-space:nowrap}
+ .bench-flag{top:59.7%}
+ #overview .hero{top:76%}
+}
+@media(min-aspect-ratio:56/100) and (max-aspect-ratio:11/10) and (min-height:541px){
+ #method .method-copy{top:11.7%;text-shadow:0 2px 14px #020711}
+ #method .method-copy:before{position:absolute;z-index:-1;content:'';inset:-10svh -8vw -7svh;
+  background:linear-gradient(180deg,transparent,#02081399 64%,#030a15af 78%,transparent);pointer-events:none}
+ #method .paper-title h2{font-size:min(7.89vw,5.38svh)}
+ #method .paper-title p{margin:1.6svh 0 2svh}
+ #method .method-copy .explore{margin:0}
+}
+@media(max-width:430px){
+ #method footer{left:4%;right:4%;gap:2.6vw;white-space:nowrap;font-size:min(3.22vw,12px)}
+ #method footer .top-link svg{width:1em;margin-left:0}
+}
+@media(max-height:540px){
+ #overview .benchmark-line{font-size:min(1.94vw,3.13svh)}
+ .bench-flag{top:61.7%;font-size:.98em}
+ #overview .hero{top:79.1%}
+ #overview .hero h2.challenge{font-size:min(3.47vw,5.27svh)}
+ #overview .hero .actions{margin-top:2.6svh}
+ #method .research-name{margin-bottom:1.2svh}
+ #method .paper-title h2{font-size:min(3.82vw,6.42svh)}
+ #method .paper-title p{margin:2.1svh 0 2.7svh}
+}
+
+#overview .hero h2.challenge .question-start{color:#edf6ff}
+#overview .hero h2.challenge:lang(zh-CN){letter-spacing:.025em;line-height:1.26;font-weight:700}
+@media(max-aspect-ratio:106/100) and (min-height:541px){
+ #overview .hero h2.challenge:lang(zh-CN){font-size:min(5.72vw,4.55svh);white-space:nowrap}
+ .bench-flag:lang(en){font-size:min(3.08vw,2.24svh)}
+}

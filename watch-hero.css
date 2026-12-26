@@ -1,0 +1,85 @@
+/* The photographic and digital hemispheres share a light-blue rim. */
+#horizon,.orbit-fallback{filter:hue-rotate(66deg) saturate(.76) contrast(1.06)}
+#horizon[data-act=home]{filter:hue-rotate(66deg) saturate(.67) brightness(.92) contrast(1.07)}
+/* Keep the night poster behind the moving globe out of the exposure. */
+#horizon[data-act=arc]{mix-blend-mode:normal}
+#horizon[data-act=arc],#horizon[data-act=end]{filter:grayscale(.86) contrast(1.09) brightness(1.06)}
+.universe:after{
+  background:linear-gradient(95deg,#467fb6,#6ba6d7 48%,#38a3ff 83%,#4682c6);
+  mix-blend-mode:color;opacity:.83
+}
+.universe .grain{background:linear-gradient(0deg,#020813bd,#00051046 20%,transparent 43%),radial-gradient(ellipse,transparent 63%,#0007)}
+.iris-line{top:calc(46% + min(20.4vw,29.3svh));align-items:center;flex-direction:column;gap:1.15svh}
+.iris-line>.agent-reply{display:none}
+.iris-lockup{width:min(39vw,64svh);aspect-ratio:676/110}
+.iris-lockup canvas{width:100%;display:block}
+.iris-question{font-size:clamp(12px,min(1.19vw,2.1svh),31px);color:#bccfe6;letter-spacing:.06em}
+@media(max-aspect-ratio:1/1){
+ .iris-line{top:calc(46% + 26vw);gap:2.1svh}
+ .iris-lockup{width:69vw}
+ .iris-question{max-width:91vw;font-size:3.46vw;letter-spacing:0}
+}
+#overview .benchmark-line {
+  top:61.2%;gap:1em;letter-spacing:.135em;
+  font-size:clamp(12px,min(1.21vw,2.05svh),30px);
+  font-weight:500;color:#eef6ff;text-shadow:0 1px 8px #000,0 2px 20px #000;
+}
+#overview .benchmark-line:before,#overview .benchmark-line:after {
+  width:clamp(18px,4.6vw,94px);height:1px;border:none;box-shadow:none;
+  background:linear-gradient(90deg,transparent,#5aaaff)
+}
+#overview .hero {top:77%;width:96vw}
+#overview .hero h2.challenge {
+  line-height:1.01;letter-spacing:-.048em;word-spacing:.015em;
+  text-shadow:0 3px 24px #000b;
+  font-size:clamp(20px,min(3.54vw,5.6svh),94px);
+}
+#overview .hero p {font-size:clamp(14px,min(1.2vw,2.3svh),27px);font-weight:470;margin-top:1.55svh}
+#overview .hero .actions {margin-top:3.4svh}
+#method .convergence .closing {top:18.5%;gap:2.35svh;left:3vw;right:3vw}
+#method .convergence .closing .primary {position:absolute;top:51svh;margin-top:0;box-shadow:0 3px 20px #020711bc}
+.watch-sign {
+  position:relative;width:min(62vw,103svh,1450px);aspect-ratio:676/110;
+  translate:0 var(--settle,0);margin:0 auto 1.36svh;pointer-events:none
+}
+.watch-sign canvas {width:100%;height:100%;display:block}
+.watch-sign span {
+  position:absolute;left:60.133%;top:50%;translate:-50% -50%;width:6.06%;
+  border-radius:50%;aspect-ratio:1;overflow:hidden;
+  background:radial-gradient(circle at 35% 38%,#126eb6,#00204a 50%,black 73%);
+  box-shadow:inset 0 0 .45em #30aaff;
+}
+.watch-sign video {
+  position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;
+  transform:scale(calc(1.36 * var(--iris-zoom,1)));object-fit:cover;
+  filter:grayscale(1) sepia(1) hue-rotate(167deg) saturate(3) contrast(1.1)
+}
+#method .closing h2 {font-size:min(3.75vw,6svh,78px);line-height:1.12}
+#method .closing .last-look {font-size:clamp(14px,min(1.58vw,2.72svh),32px)}
+@media(max-aspect-ratio:11/10) and (min-height:540px){
+  #overview .benchmark-line {top:56%;font-size:clamp(9px,2.86vw,20px);gap:.65em;letter-spacing:.07em}
+  #overview .hero {top:73.6%}
+  #overview .hero h2.challenge {font-size:min(8.8vw,5.1svh);max-width:min(12em,96vw);text-wrap:balance;white-space:normal}
+  #overview .hero p {font-size:min(3.68vw,2.12svh)}
+  #overview .hero .actions {margin-top:2.62svh}
+  .watch-sign {width:min(89vw,99svh);margin-bottom:2.5svh}
+  #method .convergence .closing {top:23%;gap:2.8svh}
+  #method .closing h2 {font-size:min(7.5vw,5.6svh);max-width:12em;white-space:normal}
+  #method .closing h2:lang(zh) {font-size:min(6.91vw,5.4svh);max-width:none;white-space:nowrap}
+}
+/* The 780×1688 software plate is cropped vertically on portrait tablets. */
+@media(min-aspect-ratio:69/100) and (max-aspect-ratio:872/1000) and (min-height:541px){
+  #overview .benchmark-line {top:63%}
+  #overview .hero {top:78.5%}
+  #overview .hero h2.challenge {font-size:min(5.4vw,4.15svh)}
+}
+@media(max-height:540px){
+  #overview .benchmark-line {top:60.5%;font-size:clamp(9px,min(1.9vw,3svh),16px);letter-spacing:.075em}
+  #overview .hero {top:75.7%}
+  #overview .hero h2.challenge {font-size:min(4.4vw,5.46svh)}
+  #overview .hero .actions {margin-top:2.55svh}
+  #method .convergence .closing {top:19%;gap:1.5svh}
+  #method .convergence .closing .primary {top:47svh;height:clamp(32px,9svh,42px)}
+  #method .closing .last-look {font-size:min(3vw,3.6svh)}
+  .watch-sign {width:min(61vw,95svh)}
+}

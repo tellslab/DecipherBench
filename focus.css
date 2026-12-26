@@ -1,0 +1,171 @@
+/* Bookends share the same celestial horizon and its camera. */
+#overview{height:clamp(365px,84svh,920px)}
+#horizon,#horizon canvas,.horizon-reel,.horizon-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#horizon{visibility:hidden;background:#020305 center/cover no-repeat;isolation:isolate;overflow:hidden}
+.horizon-reel,.horizon-gl{object-fit:cover;opacity:0;backface-visibility:hidden}
+.horizon-turn{
+ position:absolute;z-index:2;transform:translate3d(-50%,-50%,0);pointer-events:none;
+ max-width:none;opacity:0;object-fit:fill;
+ -webkit-mask-image:radial-gradient(closest-side,#000 87%,transparent 100%);
+ mask-image:radial-gradient(closest-side,#000 87%,transparent 100%)
+}
+#horizon .exposed{opacity:1}
+.horizon-shade{z-index:3;background:linear-gradient(transparent 53%,#01030877 69%,#010308a1 88%,#01040b80)}
+#prism,.glow{display:none}
+.in-lens #space{visibility:hidden}
+.in-lens .grain{mix-blend-mode:normal;background-image:radial-gradient(ellipse,transparent 53%,#0003)}
+#wordmark{position:absolute!important;margin:0;inset:50% auto auto 50%;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+#overview .orbit-page{cursor:default;position:fixed;inset:0;height:100svh}
+#overview .hero{top:79.5%;left:50%;width:max-content;max-width:96vw;transform:translate(-50%,calc(-50% + var(--lift,0px)));display:flex;align-items:center;flex-direction:column;text-align:center}
+#overview .hero h2.challenge{font-size:clamp(24px,min(2.92vw,5.1svh),64px);font-weight:790;line-height:1.12;letter-spacing:-.045em;word-spacing:.03em;text-shadow:0 2px 16px #000a}
+#overview .hero p{max-width:94vw;font-size:clamp(15px,min(1.36vw,2.56svh),28px);font-weight:500;margin-top:1.3svh;line-height:1.35;letter-spacing:.055em;white-space:nowrap}
+#overview:lang(en) .hero p{letter-spacing:-.01em}
+.hero .actions{display:flex;align-items:center;justify-content:center;margin-top:3.1svh;gap:clamp(25px,2.5vw,66px)}
+.hero .actions .primary,.closing .primary{height:clamp(45px,min(4vw,6.1svh),75px);border-radius:100px;font-size:clamp(14px,min(1.08vw,2.12svh),23px);padding:0 1.85em;font-weight:710}
+.hero .explore{display:flex;flex-direction:row-reverse;align-items:center;gap:13px;height:auto;min-height:38px;padding:0;border:0}
+.hero .explore svg{width:2.9em;height:2.9em;border-radius:50%;padding:.73em;border:1px solid #c6d9eb89}
+.hero-foot{bottom:3.35svh;height:44px}
+#dive-now{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff4a;backdrop-filter:blur(10px)}
+.hero-foot .scroll-hint{bottom:-1.5svh;height:4svh;max-height:40px;overflow:hidden}
+.method-copy{width:49vw}
+.method-copy p{margin-top:2.5svh}
+.convergence .closing{top:22%;gap:4.2svh}
+.convergence .closing h2{max-width:none;line-height:1.18;font-size:clamp(36px,min(4.65vw,8.8svh),110px);font-weight:700;white-space:nowrap}
+.case-proof{color:#8cd6ff;margin-top:10px}
+.aero-inspect{flex:1;min-width:0}
+.aero-view{position:relative}
+.aero-inspect canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.aero-photo{width:100%;height:auto;display:block;max-height:50svh;object-fit:contain;background:#03080f}
+.aero-split{position:relative;touch-action:none;--split:50%;margin-top:.65rem}
+.aero-split img{width:100%;display:block}
+.aero-split img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.aero-split b{position:absolute;left:var(--split);top:0;height:100%;width:2px;background:#fff;pointer-events:none}
+.aero-split b:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:black;background:#fff;border-radius:50%;width:27px;height:27px;text-align:center;line-height:27px;font-size:17px}
+.aero-split input[type=range]{opacity:.01;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:none}
+.aero-split:focus-within{outline:2px solid var(--ember)}
+@media(max-aspect-ratio:11/10) and (min-height:561px){
+ #overview .hero{top:72.5%}
+ #overview .hero h2.challenge{font-size:clamp(22px,6.05vw,44px)}
+ #overview .hero p{font-size:clamp(13px,3.68vw,20px)}
+ .hero-foot{bottom:4svh}
+ .horizon-shade{background:linear-gradient(transparent 48%,#03040b83 61%,#020511bb 82%,#040915ab)}
+ .convergence .closing{top:24%;gap:3.8svh}
+ .convergence .closing h2{font-size:clamp(23px,7.55vw,49px)}
+ :lang(en) .convergence .closing h2{white-space:normal}
+ .method-copy{width:auto;top:13svh}
+ .method-copy h2{font-size:clamp(23px,min(6.6vw,4.1svh),52px)}
+ .method-copy p{margin:1.6svh 0;max-width:none;font-size:clamp(13px,min(3.6vw,2.12svh),19px)}
+ #replay span{display:none}
+}
+@media(max-height:560px){
+ #overview .hero{top:75%}
+ #overview .hero h2.challenge{font-size:min(4vw,5.55svh)}
+ #overview .hero p{display:none}
+ .hero .actions{margin-top:2.8svh}
+ .hero .actions .primary,.closing .primary{height:36px;font-size:12px}
+ .hero .explore{font-size:12px;gap:.6em}
+ .hero-foot{bottom:2svh}
+ .hero-foot .scroll-hint{display:none}
+ .convergence .closing{top:23%;gap:4svh}
+ .method-copy p{font-size:13px;line-height:1.35;margin:2svh 0}
+}
+@media(max-width:360px) and (min-height:561px){
+ .hero .actions{gap:17px}
+ .hero .actions .primary{font-size:13px;padding:0 1.35em;height:41px}
+ .hero .actions .explore{gap:7px;font-size:13px}
+ #overview .hero p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#overview,#overview *,#overview *::before,#overview *::after{transition:none!important;animation:none!important}}
+
+/* The source remains under the annotations. Use the same plate coordinates
+   on both sides of the evidence viewer, including when the device rotates. */
+#reader.inspector{width:min(940px,94vw);max-height:92svh;border:1px solid #b9daff38;background:#070e19;box-shadow:0 16px 110px #0009}
+#reader.inspector .reader-bar{background:#070e19f9;box-shadow:0 1px #88adcd24;padding:11px clamp(16px,2.4vw,34px)}
+#reader.inspector .reader-bar span{color:#b5cde5;font-size:12px}
+#reader.inspector .reader-text{padding:clamp(18px,2.4vw,32px)}
+#reader.inspector h2{font-size:clamp(25px,2.18vw,40px);font-weight:650;letter-spacing:-.026em;line-height:1.25;margin:0 0 20px}
+#reader.inspector p{font-size:clamp(14px,1.04vw,17px);color:#c2d1e0;line-height:1.75}
+#reader.inspector .source{font-size:13px;margin-top:16px;padding-top:14px}
+.instrument{margin:0 auto 14px;max-width:100%}
+.instrument[data-source="23"]{width:min(72svh,728px)}
+.figure{display:flex;justify-content:center;gap:10px;touch-action:pan-y;cursor:ew-resize;background:#040c16;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #9cbadc2e}
+.figure canvas{min-width:0;display:block;flex:1 1 auto;pointer-events:none;width:100%;height:auto;align-self:center}
+.instrument[data-source="23"] .figure{cursor:ns-resize;touch-action:pan-x}
+.inspect-labels,.inspect-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.inspect-labels{font-size:clamp(12px,.96vw,15px);color:#a7c7dc;font-weight:520;margin:4px 0 9px}
+.inspect-labels span.highlight{color:#9bd7ff}
+.inspect-controls{gap:14px;margin:8px 0 0;min-height:48px}
+.inspect-play{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;place-content:center;color:white;border-radius:50%;border:1px solid #8fa6bc66}
+.inspect-play:hover,.inspect-play:focus-visible{color:var(--ember);border-color:currentColor}
+.inspect-play svg{width:17px;height:17px;min-width:0}
+.inspect-controls output{display:block;font-size:13px;white-space:nowrap;min-width:86px;text-align:right;color:#9bd7ff;font-variant-numeric:tabular-nums}
+.instrument[data-source="24"] output{min-width:128px}
+:lang(en) .instrument[data-source="23"] output{min-width:145px}
+.inspect-controls input[type=range]{height:38px;min-width:0;flex:1}
+.inspect-controls input[type=range]::-webkit-slider-thumb{width:14px;height:14px;background:#e8f5ff}
+.inspect-controls input[type=range]:focus-visible{outline:1px solid #3d97f1}
+@media(max-width:660px){
+ #reader.inspector h2{font-size:23px;margin-bottom:13px}
+ #reader.inspector .reader-bar{padding:7px 16px}
+ .inspect-controls{gap:9px}
+ .inspect-controls output{font-size:11.8px;min-width:70px}
+ .instrument[data-source="24"] output{min-width:101px}
+ :lang(en) .instrument[data-source="23"] output{min-width:118px}
+ .instrument[data-source="24"] .figure{flex-direction:column;gap:6px}
+ .instrument[data-source="24"]{width:min(100%,46svh)}
+ .instrument[data-source="24"] canvas{width:100%;min-height:0}
+ .inspect-labels{font-size:11.5px}
+}
+
+.frame-plate{display:block;position:absolute;inset:0;overflow:hidden}
+.frame-plate video,.frame-plate video.live{transition-property:opacity;transform-origin:50% 50%}
+.player .screen video{inset:0;transform-origin:50% 50%}
+
+/* The horizon fills the viewport until the particles part. Keep the
+   anchor in normal flow so chapter links and reverse scrolling agree. */
+#abilities{opacity:0;pointer-events:none}
+#abilities[data-ready]{pointer-events:auto}
+@media print{#abilities{opacity:1!important}}
+
+/* End sequence and software playback. */
+#method{height:196svh}
+.convergence{pointer-events:none}
+.method-copy,.closing,footer{pointer-events:auto}
+#horizon[data-act=end]{background-color:#010307}
+#horizon[data-act=end] .horizon-shade{background:linear-gradient(90deg,#010509dc 0%,#0105099e 35%,transparent 61%)}
+@media(max-aspect-ratio:8719/10000){
+ #horizon[data-act=end] .horizon-shade{background:linear-gradient(180deg,#010407b3 0%,transparent 46%)}
+}
+@media(min-aspect-ratio:872/1000) and (max-aspect-ratio:11/10) and (min-height:561px){
+ .method-copy{top:50%;translate:0 -50%;width:44vw;text-align:left}
+ .method-copy h2{font-size:3.55vw}
+ .method-copy p{font-size:2.02vw}
+ .method-copy .explore{margin-inline:0}
+}
+@media(min-aspect-ratio:872/1000){
+ .method-copy{max-width:42.5vw}
+ :lang(en) .method-copy h2{font-size:clamp(22px,min(3.12vw,6svh),75px)}
+ .method-copy p{max-width:min(26em,40vw)}
+}
+@media(max-height:560px) and (min-aspect-ratio:872/1000){
+ .method-copy h2{font-size:min(3.23vw,6.6svh)}
+}
+
+.lite-sky #space{background:radial-gradient(ellipse 70% 108% at 80% 44%,#112f42aa,transparent),linear-gradient(148deg,#03080e,#0b1119)}
+
+/* Avoid stacking large blurred offscreen layers over software-decoded film. */
+.lite-sky .grain,.lite-sky .layers{display:none}
+.lite-sky .living-frame,.lite-sky .layers span{box-shadow:none}
+.lite-sky .living-frame video{filter:none}
+.lite-sky .temporal{transform-style:flat}
+
+/* The thumbnail lives only until the first decoded digital frame. The
+   universe already clips this layer, so it doesn't need another full-screen
+   group for the poster and gradient on software renderers. */
+#horizon[data-act=end].digital-ready{
+ background:#000103!important;isolation:auto;overflow:visible
+}
+#horizon[data-act=end].digital-ready .exposed{transform:translate3d(0,0,0)}
+@media (min-aspect-ratio:148/100){
+ #horizon[data-act=end].digital-ready .horizon-shade{display:none}
+}

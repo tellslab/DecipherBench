@@ -1,0 +1,73 @@
+/* The letterforms on the globe are baked into the photographed sky.
+   Light the sky and type separately from the brand artwork and the source films. */
+:root {
+  --ink:#020711;--fire:#5db6ff;--ember:var(--fire);--text:#f2f8ff;
+  --muted:#a6bfd9;--rule:#8cd6ff38;
+}
+::selection {background:#62bcff;color:#05142a}
+.topbar {background:linear-gradient(#020711e0,#02071170 44%,transparent)}
+.topbar.scrolled {background:linear-gradient(#020711,#020711c9 45%,transparent)}
+.topbar nav a {color:#ccddf0}
+.topbar nav a:is(:hover,[aria-current]) {color:var(--fire);text-shadow:0 0 17px #2385eb70}
+.topbar .read-progress {background:linear-gradient(90deg,#0a345c,#3d97f1 85%,#b8e4ff);box-shadow:0 0 11px #2385eb}
+@media(max-width:880px) {.topbar.open nav {background:#030c18fa}}
+#horizon,.orbit-fallback {filter:grayscale(.58) contrast(1.08)}
+.universe:after {
+  background:linear-gradient(160deg,#115a96,#5faaff 50%,#3d97f1 64%,#175b92);
+  mix-blend-mode:color;opacity:.81
+}
+.universe .grain {background:linear-gradient(0deg,#020711 0%,#030c188f 21%,transparent 48%),radial-gradient(ellipse,transparent 48%,#02071180)}
+#overview .benchmark-line {
+  position:absolute;left:50%;top:28.5%;transform:translate(-50%,-50%);opacity:0;
+  display:flex;align-items:center;gap:1.15em;white-space:nowrap;
+  font:500 clamp(14px,min(1.53vw,2.52svh),34px)/1.25 var(--mono);
+  letter-spacing:.19em;color:#b8e4ff;text-shadow:0 0 21px #5faaff66,0 0 5px #030c18;
+}
+.benchmark-line b {font-weight:inherit;color:var(--fire)}
+.benchmark-line:before,.benchmark-line:after {
+  content:'';height:.85em;width:.37em;border:1.5px solid var(--fire);border-right:none;
+  box-shadow:-.5em 0 .9em -.36em #5db6ff66
+}
+.benchmark-line:after {transform:scaleX(-1)}
+#overview .hero h2.challenge span,.method-copy h2+h2,.convergence .closing .last-look,
+.agent-sender b,.agent-reply .agent-core {color:var(--fire)}
+#overview .start-run,.decode,.convergence .closing .primary {
+  background:var(--fire);color:#081e36;
+  border-radius:0;transition:background .25s,color .25s
+}
+#overview .start-run:hover,.decode:hover,.convergence .closing .primary:hover {background:#e8f5ff}
+#overview .hero .actions {filter:drop-shadow(0 0 17px #5faaff24)}
+#overview .hero p,.hero-foot,.method-copy p,.top-link {color:#d9eeff}
+@media(max-aspect-ratio:11/10),(max-width:740px) and (min-height:541px) {
+  #overview .benchmark-line {top:21%;font-size:clamp(12px,3.55vw,21px);gap:.78em;letter-spacing:.145em}
+}
+@media(max-height:550px) and (min-aspect-ratio:11/10){
+  #overview .benchmark-line {top:24%;font-size:clamp(11px,3svh,17px)}
+}
+
+/* Tint the negative space around the evidence. Keep the colours measured on the shell intact. */
+.exposure-stage {background:#020711}
+.exposure-stage .darkroom {background:radial-gradient(ellipse at 70% 45%,#092847,#06172d 48%,#020711 73%)}
+.exposure-stage .photometry {background:#3d97f1;opacity:.32}
+.exposure-stage[data-key=reflection] .photometry {opacity:.51}
+.exposure-stage:is([data-key=shell],[data-key=foil]) .photometry {opacity:0}
+.exposure-stage[data-key=shell] .darkroom {background:radial-gradient(ellipse at 70% 43%,#06172d,transparent 49%),#020711}
+.film-plane-falloff {background:linear-gradient(90deg,#020711f7 0%,#020711eb 16%,#020711a3 34%,#02071155 44%,transparent 62%),linear-gradient(0deg,#020711 3%,#020711f5 14%,transparent 38%,transparent 73%,#020711dd 100%)}
+@media(max-aspect-ratio:11/10),(max-width:740px) and (min-height:541px){
+  .exposure-stage .darkroom {background:radial-gradient(ellipse at 50% 22%,#0a345c,#05142a 48%,#020711 70%)}
+  .film-plane-falloff {background:linear-gradient(0deg,#020711 0%,#020711 48%,#020711d6 55%,transparent 72%,#000b 100%)}
+}
+.exposure-type:before {background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px,currentColor 4px 7px,transparent 7px 10px)}
+.exposure-nav button {color:#a6bfd9;border-top-color:#5faaff2c}
+.exposure-nav button span,.scope-controls #reel-time {color:#95b3d0}
+.exposure-nav button[aria-current] {text-shadow:0 0 18px #62bcff6b}
+.exposure-nav button:before,.reel-track i {box-shadow:0 0 8px #5faaff59}
+.foil-listen .listen-row {--tone:#b8e4ff}
+.agent-reply {--mint:#b8e4ff;--signature:#79c8ff;background:linear-gradient(110deg,#081e36f7,#030c18f2 62%,#05142ad9)}
+.agent-reply .agent-meter i,.agent-words:after {background:var(--fire)}
+#sublead,.rewind-shot,.receipt small {color:#ccddf0}
+.convergence .closing h2 {text-shadow:0 0 18px #3d97f145}
+#study,#reader,.study-head,.reader-bar,.controls,.study-shell,.study-brief {--ember:var(--fire);background-color:#030c18;border-color:#5faaff36}
+dialog::backdrop,#study::backdrop,#reader::backdrop {background:#020711e8}
+#reader h3,.reader-bar button:hover {color:var(--fire)}
+#reader p {color:#ccddf0}
