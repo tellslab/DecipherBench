@@ -274,7 +274,7 @@ document.addEventListener('keydown',e=>{
 
 function translate(){
  scene.lang=lang?'en':'zh-CN';
- const filmSource=tr('media/film.mp4?v=13|media/film-en.mp4?v=13');
+ const filmSource=tr('media/film.mp4?v=13|media/film-en.mp4?v=14');
  if(film.getAttribute('src')!==filmSource)film.src=filmSource;
  document.title='WATCH OUT | DecipherBench · '+tr('多模态解密基准|Multimodal Decipher Benchmark');
  const line=tr('你的视频，向 AI 透露了什么？|What Do Your Videos Tell AI About You?');
