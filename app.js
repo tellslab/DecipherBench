@@ -288,12 +288,15 @@ function translate(){
  syncFull();updateMotion();document.dispatchEvent(new Event('translated'));
 }
 $('#lang').onclick=()=>{
- // Keep the wall or method in view when the Chinese replies change page height.
- const chapter=$('#privacy'),method=$('#method');
+ // Keep the same point in the wall, localized case section, or method.
+ const chapter=$('#privacy'),method=$('#method'),wall=$('.risk-stage');
  const offset=scrollY-chapter.offsetTop,after=scrollY-method.offsetTop;
- const inReplies=!lang&&offset+innerHeight/2>=$('.risk-stage').offsetHeight;
+ const progress=(offset-wall.offsetHeight)/(chapter.offsetHeight-wall.offsetHeight);
  lang=1-lang;translate();
- if(after>=-1||inReplies)scrollTo({top:method.offsetTop+Math.max(0,after),behavior:'instant'});
- else if(offset>=-1)scrollTo({top:chapter.offsetTop+offset,behavior:'instant'})
+ if(after>=-1)scrollTo({top:method.offsetTop+Math.max(0,after),behavior:'instant'});
+ else if(offset>=-1){
+   const area=progress>0 ? wall.offsetHeight+progress*(chapter.offsetHeight-wall.offsetHeight) : offset;
+   scrollTo({top:chapter.offsetTop+area,behavior:'instant'})
+ }
 };
 translate();
