@@ -7,6 +7,12 @@
     const track=film.addTextTrack('captions',i?'English':'中文',language);
     for(const [start,end,zh,en] of cues){
        const cue=new VTTCue(start,end,i?en:zh);
+       // Use the space beside the wordmark, above the rankings and reasoning note.
+       if(start===45.57||start===48.01){
+         cue.line=0;
+         cue.position=67;
+         cue.size=50;
+       }
        track.addCue(cue)
     }
     track.mode='disabled';return track
