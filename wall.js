@@ -12,7 +12,7 @@ function createPrivacyWall(stream){
  const view=new IntersectionObserver(entries=>{
    visible=entries[entries.length-1].isIntersecting;
    sync()
- });
+ },{rootMargin:'-1px 0px'});
  stream.muted=true;
  warm.observe(stream);view.observe(stream);
  document.addEventListener('motionchange',sync);

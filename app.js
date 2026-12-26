@@ -7,7 +7,7 @@ const num = value=>String(value).padStart(2,'0');
 const clamp = (n,max=1)=>Math.max(0,Math.min(n,max));
 const prefersReduced=matchMedia('(prefers-reduced-motion:reduce)');
 const compact=matchMedia('(max-aspect-ratio:11/10) and (min-height:561px)');
-let lang=1,sample=-1;
+let lang=Number(document.documentElement.lang==='en'),sample=-1;
 const tr = pair=>pair.split('|')[lang] ?? pair.split('|')[0];
 function label(el,text){el.title=tr(text);el.setAttribute('aria-label',el.title)}
 const header=$('.topbar'), hero=$('#overview'), links=$$('nav a');
@@ -288,11 +288,12 @@ function translate(){
  syncFull();updateMotion();document.dispatchEvent(new Event('translated'));
 }
 $('#lang').onclick=()=>{
- // The taxonomy can change height when its rows wrap on small screens.
- // Keep the current video or feedback at the same viewport offset.
- const chapter=$('#privacy'),offset=scrollY-chapter.offsetTop;
- const keep=offset>=-1&&offset<chapter.offsetHeight;
+ // Keep the wall or method in view when the Chinese replies change page height.
+ const chapter=$('#privacy'),method=$('#method');
+ const offset=scrollY-chapter.offsetTop,after=scrollY-method.offsetTop;
+ const inReplies=!lang&&offset+innerHeight/2>=$('.risk-stage').offsetHeight;
  lang=1-lang;translate();
- if(keep)scrollTo({top:chapter.offsetTop+offset,behavior:'instant'})
+ if(after>=-1||inReplies)scrollTo({top:method.offsetTop+Math.max(0,after),behavior:'instant'});
+ else if(offset>=-1)scrollTo({top:chapter.offsetTop+offset,behavior:'instant'})
 };
 translate();

@@ -23,6 +23,7 @@
 /* Lift nine frames out of the moving projection. Only the aperture at the
    outside of the section clips the flying surfaces. */
 #privacy{overflow:clip}
+html:lang(en) .risk-notice{display:none}
 .risk-notice{overflow:visible;scroll-margin-top:var(--nav)}
 .risk-replies{position:relative}
 .risk-replies figure{transform-origin:0 0}

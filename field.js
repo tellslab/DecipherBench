@@ -13,6 +13,17 @@ const riskFeedback=[
 function createSignalField(root){
  'use strict';
  createPrivacyWall(root.querySelector('.risk-stream'));
+ const notice=root.querySelector('.risk-notice');
+ function mountReplies(){
+   if(!notice.offsetHeight)return;
+   document.removeEventListener('translated',mountReplies);
+   createReplies(root)
+ }
+ document.addEventListener('translated',mountReplies);
+ mountReplies()
+}
+function createReplies(root){
+ 'use strict';
  const grid=root.querySelector('.risk-replies');
  const cards=riskFeedback.map(([id,description])=>{
    const card=document.createElement('figure'),image=new Image();
@@ -137,6 +148,7 @@ function connectReceipts(root,cards){
  }
  function update(){
    pending=0;
+   if(!notice.offsetHeight)return;
    const wall=stage.getBoundingClientRect();
    const p=motion.user?1:clamp((innerHeight-wall.bottom)/notice.offsetHeight);
    notice.style.setProperty('--heading',ease(.65,.89,p).toFixed(4));
