@@ -80,6 +80,7 @@
 .lb-camera[data-leader] .lb-label{font-size:min(1.17vw,2.08svh);letter-spacing:.015em}
 .lb-camera[data-leader] .lb-sources strong{font:700 1.05em Manrope,sans-serif;letter-spacing:-.018em;color:#dff4ff;text-shadow:0 0 19px #3c9dff87}
 .lb-data{grid-area:data;min-width:0;transform:translateY(var(--lb-shift));opacity:var(--lb-grid)}
+#lb-note{display:block;margin-top:.85em;color:#a4bdd7;font-size:max(12px,var(--bsmall));line-height:1.45;text-wrap:pretty}
 .lb-toolbar{display:flex;align-items:center;height:calc(var(--bh)*1.22);justify-content:space-between;border-bottom:1px solid #92bee858}
 #lb-rank{color:#c5ebff;font-size:var(--bf);font-weight:600}
 .lb-rules{gap:.65em;color:#99cfff;font-size:var(--bsmall);min-height:34px}
