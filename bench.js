@@ -2,7 +2,7 @@
 // one count, never a model-to-item match (the snapshot contains no such matrix).
 window.watchBoard=(()=>{
  'use strict';
- if(['#leaderboard','#abilities','#privacy','#method'].includes(location.hash)&&document.readyState!=='complete'){
+ if(['#principle','#leaderboard','#abilities','#privacy','#method'].includes(location.hash)&&document.readyState!=='complete'){
    const html=document.documentElement;
    html.setAttribute('data-board-entry','');
    addEventListener('load',()=>requestAnimationFrame(()=>html.removeAttribute('data-board-entry')),{once:true})

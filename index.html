@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="watch-hero.css">
   <link rel="stylesheet" href="bench.css">
   <link rel="stylesheet" href="decipher.css">
+  <link rel="stylesheet" href="principle.css">
   <script defer src="bench-data.js"></script>
   <script defer src="taxonomy.js"></script>
   <script defer src="cases.js"></script>
@@ -48,6 +49,7 @@
   <script defer src="watch-hero.js"></script>
   <script defer src="bench.js"></script>
   <script defer src="flight.js"></script>
+  <script defer src="principle.js"></script>
   <script defer src="space.js"></script>
   <link rel="canonical" href="https://willagi.github.io/DecipherBench/">
   <meta property="og:url" content="https://willagi.github.io/DecipherBench/">
@@ -166,6 +168,45 @@
           </div>
           <div class="exposure-nav" role="group" data-label="五个案例|Five cases"></div>
         </section>
+      </div>
+    </section>
+    <section id="principle" aria-labelledby="principle-title">
+      <div class="principle-inner">
+        <div class="pr-figure">
+          <div class="pr-heading">
+            <span class="pr-id">CASE 01</span>
+            <h2 id="principle-title" data-t="眼中倒影|Reflection">Reflection</h2>
+            <span class="pr-question" data-t="屏幕没入镜，数字藏在哪儿？|What gives the PIN away?">What gives the PIN away?</span>
+          </div>
+          <div class="pr-screen">
+            <video muted loop playsinline preload="none" poster="media/principle.webp" src="media/principle.mp4" width="684" height="420" data-label="眼中反光与放大的键盘倒影，合成示意|Simulation of an eye reflecting a keypad, shown under magnification"></video>
+            <div class="pr-inset pr-top"><b></b><span></span></div>
+            <div class="pr-inset pr-bottom"><b></b><span></span></div>
+          </div>
+        </div>
+        <div class="pr-analysis">
+          <div class="pr-heading">
+            <h3 data-t="原理解析|How it works">How it works</h3>
+            <div class="pr-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="pr-count" aria-hidden="true">01 / 04</span>
+            <button type="button" class="principle-toggle" data-label="播放示意动画|Play simulation"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          </div>
+          <div class="pr-steps" role="group" data-label="查看四步解析|Explore the four steps"></div>
+        </div>
+        <div class="pr-timeline">
+          <div class="pr-labels">
+            <span><svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 2h22v16H1zM9 6l7 4-7 4z"/></svg><span data-t="画面关键帧|Keyframes">Keyframes</span></span>
+            <span><svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 7v6m4-9v12m4-15v18m4-14v10m4-12v14m4-10v6"/></svg><span data-t="按键声波形|Tap sounds">Tap sounds</span></span>
+          </div>
+          <div class="pr-track" role="group" data-label="选择时间点查看光点与声音|Select a timestamp to compare a flash with a tap">
+            <div class="pr-strip" aria-hidden="true"></div>
+            <svg class="pr-wave" aria-hidden="true" viewBox="0 0 1000 48" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+        <div class="pr-note">
+          <span data-t="合成示意 · 四位测试码|Simulated four-digit PIN">Simulated four-digit PIN</span>
+          <span data-t="实拍案例使用六位测试码。这里仅演示原理。|Case 01 uses six digits. This demo illustrates the principle.">Case 01 uses six digits. This demo illustrates the principle.</span>
+        </div>
       </div>
     </section>
     <section id="leaderboard" aria-labelledby="lb-title">
