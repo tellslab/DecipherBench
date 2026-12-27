@@ -29,7 +29,7 @@ function createReplies(root){
  const cards=riskFeedback.map(([id,description])=>{
    const card=document.createElement('figure'),image=new Image();
    card.className='reply-'+id;
-   image.src='media/field/reply-'+id+'.webp';
+   image.src='media/field/reply-'+id+'.webp'+(id===9?'?v=2':'');
    const translate=()=>{image.alt=tr(description)};
    translate();document.addEventListener('translated',translate);
    card.append(image);grid.append(card);return card

@@ -274,7 +274,7 @@ document.addEventListener('keydown',e=>{
 
 function translate(){
  scene.lang=lang?'en':'zh-CN';
- const filmSource=tr('media/film.mp4?v=23|media/film-en.mp4?v=25');
+ const filmSource=tr('media/film.mp4?v=24|media/film-en.mp4?v=25');
  $('.film-link').setAttribute('href',filmSource);
  if(film.getAttribute('src')!==filmSource)film.src=filmSource;
  document.title='WATCH OUT | DecipherBench · '+tr('多模态解密基准|Multimodal Decipher Benchmark');
