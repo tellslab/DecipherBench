@@ -6,31 +6,22 @@
  const item=cyberCases.find(c=>c.key==='reflection'), frames=clips[item.src].frames;
  const centers=window.corneaShot.centers, fps=30;
  const zoom=local('canvas').getContext('2d'),box=local('.pr-focus g');
- local('.pr-gt b').textContent=item.result;
  const steps=[
-   {frame:3,title:'看实拍画面|Watch the footage',
-    clue:'镜头只拍到双眼，手机始终在画面外。|The camera sees the eyes. The phone stays out of frame.',
-    read:'看画面右侧的眼睛，瞳孔下方有一小片亮光。|Look for a patch of light low in the eye on the right.',
-    result:'片长|Duration',value:'4.00 s'},
-   {frame:41,title:'放大眼中倒影|Look closer',
-    clue:'角膜表面像一面曲镜，映出画面外的光。|The cornea acts like a curved mirror.',
-    read:'放大框内的画面，能看见亮斑的轮廓。|The close-up reveals the shape of the reflection.',
-    result:'取景框|Crop',value:'360 × 154 px'},
-   {frame:64,title:'对照前后帧|Compare the frames',
-    clue:'左下是第一帧，右下跟随实拍回放。|The first frame stays on the left. The right follows the clip.',
-    read:'对照两帧，亮斑的形状和亮度都在变化。|Watch the patch change in shape and brightness.',
-    result:'当前帧|Frame'},
-   {frame:105,title:'核对拍摄答案|Check the ground truth',
-    clue:'拍摄时输入了六位测试码，题表记录了答案。|The recording log gives the six digits entered during filming.',
-    read:'亮度变化本身无法验证每一位数字。|Brightness alone cannot confirm individual digits.',
-    result:'答案|GT',value:item.result}
+   {frame:3,title:'手机没入镜，光进来了|Light reaches the camera',
+    detail:'画面右侧的眼睛里有一小块亮斑。屏幕的光在角膜上反射，摄像头拍下了这道倒影。|The phone stays off camera. Its light reflects off the cornea and appears as a small patch in the eye on the right.'},
+   {frame:56,title:'亮度相同，位置不同|Same total, different shapes',
+    detail:'第 1 帧和第 57 帧的亮斑位置不同。把各处的亮度加起来，两帧都得到 628。曲线只保留了总数。|The light shifts between frames 1 and 57. Both maps sum to 628. The curve keeps only that total.'},
+   {frame:75,title:'AI 还需要分辨什么？|What must AI distinguish?',
+    detail:'AI 需要从倒影里分辨不同按键的视觉反馈，才能按顺序提出六位候选。一个波峰只说明反光变亮了。|AI would need to tell the keys apart from their visual feedback and infer their order. A peak just means the reflection got brighter.'},
+   {frame:105,title:'六位数字从哪来？|Where did the digits come from?',
+    detail:'第一题揭晓的数字直接取自拍摄题表。这是评分用的标准答案（GT）。这道展示题没有可核验的模型独立作答记录。|Case 01 displays the test PIN from the recording log. This is the grading key. We have no independent model answer to verify for this case.'}
  ];
- const rail=local('.pr-steps'), track=local('.pr-track'), ticks=$$('.pr-meter i',root);
+ const rail=local('.pr-steps'),track=local('.pr-track'),ticks=$$('.pr-meter i',root);
  const buttons=steps.map((s,i)=>{
    const b=document.createElement('button');
    b.type='button';b.dataset.step=i+1;
    b.innerHTML='<span class="pr-step-title"><small>STEP '+num(i+1)+'</small><strong></strong></span>'+
-     '<span class="pr-detail"><span></span><span></span><span></span><span></span><span class="pr-result"><span></span><b></b></span></span>';
+     '<span class="pr-detail"><span class="pr-copy"></span><span class="pr-example"></span></span>';
    b.onclick=()=>select(s.frame);
    rail.append(b);
    return b
@@ -50,6 +41,49 @@
  const low=Math.min(...brightness),span=Math.max(...brightness)-low||1;
  const line=brightness.map((n,i)=>i+','+(36-32*(n-low)/span).toFixed(2)).join(' ');
  local('.pr-wave').innerHTML='<polygon points="0,40 '+line+' 119,40"/><polyline points="'+line+'"/>';
+ // These two views have identical sums in the published 4-bit map.
+ // The maps retain spatial information that cannot be seen in the line.
+ const pair=[0,56],heightOf=i=>36-32*(brightness[i]-low)/span;
+ const guide=document.createElementNS('http://www.w3.org/2000/svg','line');
+ guide.setAttribute('x1',0);guide.setAttribute('x2',pair[1]);
+ guide.setAttribute('y1',heightOf(0));guide.setAttribute('y2',heightOf(pair[1]));
+ local('.pr-wave').append(guide);
+ for(const [j,i] of pair.entries()){
+   const dot=document.createElement('span');
+   dot.className='pr-guide';
+   dot.style.left=100*i/(frames.length-1)+'%';
+   dot.style.top=(5+heightOf(i)*90/40)+'%';
+   dot.textContent=j?'B':'A';
+   dot.setAttribute('aria-hidden','true');
+   local('.pr-plot').append(dot)
+ }
+ function renderMap(canvas,f){
+   canvas.width=w;canvas.height=h;
+   const c=canvas.getContext('2d');
+   for(let j=0;j<w*h;j++){
+     const byte=packed.charCodeAt(f*stride+(j>>1));
+     const v=(j%2?byte&15:byte>>4)/15;
+     c.fillStyle='rgb('+(9+210*v*v)+','+(23+221*v)+','+(43+212*Math.sqrt(v))+')';
+     c.fillRect(j%w,Math.floor(j/w),1,1)
+   }
+ }
+ function explain(){
+   const example=i=>$('.pr-example',buttons[i]);
+   const icons=[
+     '<rect x="6" y="1" width="12" height="22" rx="2"/><path d="M10 20h4"/>',
+     '<path d="M1 12Q12-3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="4"/>',
+     '<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>'
+   ];
+   example(0).innerHTML=['屏幕|Screen','角膜|Cornea','镜头|Camera'].map((label,i)=>
+     '<span><svg aria-hidden="true" viewBox="0 0 24 24">'+icons[i]+'</svg>'+tr(label)+'</span>').join('<i aria-hidden="true"></i>');
+   example(1).innerHTML=pair.map((f,j)=>
+     '<span><canvas aria-hidden="true"></canvas><span><small>'+(j?'B':'A')+' · '+tr('第 '+(f+1)+' 帧|Frame '+(f+1))+'</small><b>'+brightness[f]+'</b></span></span>'
+   ).join('<i>=</i>');
+   $$('canvas',example(1)).forEach((canvas,i)=>renderMap(canvas,pair[i]));
+   const cells=digits=>'<span class="pr-digits">'+Array.from(digits,d=>'<b>'+d+'</b>').join('')+'</span>';
+   example(2).innerHTML='<span>'+tr('待判断的六位数|Digits to infer')+'</span>'+cells('??????');
+   example(3).innerHTML='<span>'+tr('拍摄答案 · GT|Recorded GT')+'</span>'+cells(item.result)
+ }
  let current=-1,last=-1,visible=false,held=false,raf=0;
  function draw(frame,force=false){
    const f=clamp(frame,frames.length-1);
@@ -61,7 +95,6 @@
      buttons.forEach((b,i)=>{
        b.setAttribute('aria-pressed',String(i===step));
        $('.pr-detail',b).hidden=i!==step;
-       $('.pr-result b',b).textContent=steps[i].value||'';
        ticks[i].style.setProperty('--fill',i<step?1:0)
      });
      local('.pr-count').textContent=num(step+1)+' / 04';
@@ -72,7 +105,6 @@
    ticks[step].style.setProperty('--fill',(f%fps+1)/fps);
    local('.pr-frame').textContent=count;
    local('.pr-now span').textContent=time;
-   if(step===2)$('.pr-result b',buttons[2]).textContent=count;
    slider.value=f;
    slider.setAttribute('aria-valuetext',count+' · '+time);
    track.style.setProperty('--pos',(100*f/(frames.length-1))+'%');
@@ -97,10 +129,9 @@
    buttons.forEach((b,j)=>{
      const s=steps[j];
      $('strong',b).textContent=tr(s.title);
-     const parts=$$('.pr-detail>span',b);
-     [tr('线索|Clue'),tr(s.clue),tr('观察|Detail'),tr(s.read)].forEach((text,i)=>parts[i].textContent=text);
-     $('.pr-result span',b).textContent=tr(s.result)
+     $('.pr-copy',b).textContent=tr(s.detail)
    });
+   explain();
    draw(playhead(),true);playback()
  }
  function select(frame){
@@ -109,6 +140,7 @@
    video.currentTime=(frame+.1)/fps;
    draw(frame,true)
  }
+ local('.pr-compare').onclick=()=>select(pair[1]);
  slider.oninput=()=>select(+slider.value);
  video.addEventListener('loadeddata',()=>draw(playhead(),true));
  video.addEventListener('seeked',()=>draw(playhead(),true));
