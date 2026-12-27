@@ -10,17 +10,18 @@ const glass=$('#parallax'),c=glass.getContext('2d');
 const watchHero=bindWatchHero(end,c);
 const ink='#6abeff',ice='#b8deff';
 const benchmark=$('.benchmark-line'),rain=createMatrixRain(c);
-const principle=$('#principle'),board=$('#leaderboard'),lensBoard=$('.lb-camera'),dial=window.watchBoard;
+const board=$('#leaderboard'),lensBoard=$('.lb-camera'),dial=window.watchBoard;
 const privacy=$('#privacy');
 createSignalField(privacy);
-let hasPrinciple=false,py=0,by=0,travel=null,transferring=false,coast=false;
+const hasInterlude=false;
+let py=0,by=0,travel=null,transferring=false,coast=false;
 // One camera across the two moves on either side of the rankings. If the
 // table is taller than the viewport, the middle is ordinary native scrolling.
 function handoff(raw,dt,span,pos){
  // The site scrolls naturally past the explainer. Only the film cuts
  // straight from the final case to the ranking dial.
- if(hasPrinciple&&pos<=by){coast=false;travel=raw;return raw}
- if(hasPrinciple&&travel!==null&&travel<1)travel=1;
+ if(hasInterlude&&pos<=by){coast=false;travel=raw;return raw}
+ if(hasInterlude&&travel!==null&&travel<1)travel=1;
  const epsilon=1.25/span,end=1+(ay-by)/span,start=Math.max(1,end-V/span);
  const at=p=>Math.abs(raw-p)<epsilon;
  const target=at(0)?0:at(1)?1:at(end)?end:at(start)?start:raw;
@@ -111,10 +112,10 @@ function resize(){
  if(assembling)reserveMap();
  if(transferring)board.style.height=dial.geometry().height+'px';
  sy=gallery.offsetTop;sh=Math.max(1,gallery.offsetHeight-stage.clientHeight);ay=atlas.offsetTop;
- hasPrinciple=principle.offsetHeight>0;by=board.offsetTop;py=privacy.offsetTop;ey=method.offsetTop;total=document.documentElement.scrollHeight;maxY=total-H;eh=Math.max(1,maxY-ey);
+ by=board.offsetTop;py=privacy.offsetTop;ey=method.offsetTop;total=document.documentElement.scrollHeight;maxY=total-H;eh=Math.max(1,maxY-ey);
  if(keepSpread!==null){
    const y=ay+(keepSpread-1)*V;
-   travel=1+(y-by)/(hasPrinciple?V:Math.max(1,by-sy-sh));
+   travel=1+(y-by)/(hasInterlude?V:Math.max(1,by-sy-sh));
    scrollTo({top:y,behavior:'instant'})
  }else if(keepTransfer!==null){
    travel=keepTransfer;
@@ -423,17 +424,17 @@ function tick(now){
    horizon.display(atHome?'home':'arc',atHome?homeTime:orbit,W,H,D,x-.5,y-.5,1-covered,clock);
  }else horizon.hide();
  if(f>.79&&landing<-.9&&!motion.user)horizon.warm('end',W,H);
- const span=hasPrinciple?V:Math.max(1,by-sy-sh),rawLift=1+(pos-by)/span;
+ const span=hasInterlude?V:Math.max(1,by-sy-sh),rawLift=1+(pos-by)/span;
  const position=handoff(rawLift,dt,span,pos),lift=clamp(position);
  const visualY=position===rawLift?pos:by+(position-1)*span;
  const wasTransferring=transferring;
- const contact=!hasPrinciple&&!motion.user&&lift>0&&lift<1;
+ const contact=!hasInterlude&&!motion.user&&lift>0&&lift<1;
  pinHandoff(contact);
  const exit=motion.user||contact||visualY<=ay-V+.01?0:visualY>=ay-.01?1:(visualY-ay+V)/V;
  const wasRolling=assembling,rolling=exit>0&&exit<1;
  spread=exit;
  pinMap(rolling);
- const showCases=!shot&&seen===1&&pos<(hasPrinciple?sy+sh+V:by)&&(!contact||lift<.085);
+ const showCases=!shot&&seen===1&&pos<(hasInterlude?sy+sh+V:by)&&(!contact||lift<.085);
  if(stage.inert===showCases)stage.inert=!showCases;
  // Cancel the section's native offset only. Scaling this wrapper shifts the
  // two pupil centres apart, especially when scrolling backwards on a phone.
@@ -460,7 +461,7 @@ function tick(now){
  const locked=contact&&lift<.88||rolling&&exit>.08;
  if(lensBoard.inert!==locked)lensBoard.inert=locked;
  if(wasTransferring||wasRolling||contact||rolling||pos>=by-V-1&&pos<ay){
-   const intro=motion.user||hasPrinciple?1:lift;
+   const intro=motion.user||hasInterlude?1:lift;
    dial.update(clock,dt,intro,exit,contact?exposures.contact():null,fx)
  }
  // On the video wall the decoder runs alone. The chapter has no
