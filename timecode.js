@@ -15,7 +15,9 @@ const releaseEdit=(()=>{
  const original=k=>bridge.first+k%bridge.count;
  const at=(i,n)=>{
    if(i===4)return original(replay(n));
-   // Start the seven-second plates once the incoming frame has settled.
+   // Roll the cafe at native speed as the camera settles. At +32 frames
+   // this meets the original edit, including the pause-to-source links.
+   if(i===1&&n<from(i)+32)return Math.max(0,n-from(i)+1);
    // Reach the final composition as the next camera starts its sweep.
    if(i===1||i===3)return Math.round(media[i][1]*Math.max(0,Math.min(1,(n-from(i)-3)/183)));
    if(i===2)return location.original(Math.min(media[i][1],Math.max(0,n-from(i))));

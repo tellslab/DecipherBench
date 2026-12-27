@@ -274,7 +274,8 @@ document.addEventListener('keydown',e=>{
 
 function translate(){
  scene.lang=lang?'en':'zh-CN';
- const filmSource=tr('media/film.mp4?v=13|media/film-en.mp4?v=14');
+ const filmSource=tr('media/film.mp4?v=23|media/film-en.mp4?v=25');
+ $('.film-link').setAttribute('href',filmSource);
  if(film.getAttribute('src')!==filmSource)film.src=filmSource;
  document.title='WATCH OUT | DecipherBench · '+tr('多模态解密基准|Multimodal Decipher Benchmark');
  const line=tr('你的视频，向 AI 透露了什么？|What Do Your Videos Tell AI About You?');
@@ -282,6 +283,10 @@ function translate(){
  $('[property="og:description"]').content=line;
  $('[name="description"]').content=document.title+' · '+line;
  $$('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ $$('.brand-pair').forEach(el=>{
+   const partner=$('.hunyuan span',el).textContent;
+   el.setAttribute('aria-label','WATCH OUT | DecipherBench · '+partner);
+ });
  $$('[data-label]').forEach(el=>label(el,el.dataset.label));
  window.drawTaxonomy();
  if(sample>=0){renderTabs();renderTask();syncPlay(clip,player)}

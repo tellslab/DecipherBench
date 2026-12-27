@@ -271,6 +271,25 @@
     const {x,y,width,height}=el.getBoundingClientRect();
     return [x,y,width,height]
   };
+  const expanded=new Set([0]);
+  function disclosures(){
+    tiles.forEach((tile,i)=>{
+      const rows=Array.from(tile.querySelectorAll('.vx-row'));
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='vx-toggle';
+      button.setAttribute('aria-labelledby','vx-domain-'+i);
+      button.setAttribute('aria-controls',rows.map((row,j)=>row.id='vx-row-'+i+'-'+j).join(' '));
+      button.setAttribute('aria-expanded',String(expanded.has(i)));
+      button.onclick=()=>{
+        if(expanded.has(i))expanded.delete(i);else expanded.add(i);
+        button.setAttribute('aria-expanded',String(expanded.has(i)));
+        size();
+        document.dispatchEvent(new Event('observeframe'))
+      };
+      tile.querySelector('header').append(button)
+    })
+  }
   window.drawTaxonomy=()=>{
     root.classList.add('vx-map');
     root.setAttribute('aria-labelledby','vx-title');
@@ -292,6 +311,7 @@
     sweep=ruler.querySelector('i');head=ruler.querySelector('b');
     tiles=Array.from(root.querySelectorAll('.vx-card'));
     devices=Array.from(root.querySelectorAll('canvas'),instrument);
+    disclosures();
     size();const phase=arrival;arrival=-1;enter(phase);frame(0,true)
   };
   window.observatory={size,frame,enter,place,progress:()=>arrival,

@@ -217,3 +217,7 @@
  .lb-grid{grid-template-columns:minmax(0,1fr) 24vw}
  #lb-title,#lb-title:lang(en){font-size:clamp(32px,5vw,40px);margin-top:.18em}
 }
+/* Reserve space for the note when the rankings include a thirteenth row. */
+@media(max-width:900px),(max-aspect-ratio:107/100) and (max-width:1210px){
+ .lb-camera:has(#lb-scores tbody tr:nth-child(13)){--bh:clamp(29px,4.28svh,48px)}
+}

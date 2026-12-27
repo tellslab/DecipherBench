@@ -1,0 +1,110 @@
+/* One native page per chapter. The offline film keeps its five-shot track. */
+.compact-site #samples {height:auto}
+.compact-site .exposure-stage {position:relative;top:auto}
+.compact-site #method {height:155svh}
+#overview .hero .actions {
+  --action-size:clamp(54px,7.1svh,76px);
+  display:flex;justify-content:center;align-items:center;
+  gap:clamp(14px,1.5vw,32px);white-space:nowrap;
+}
+.film-cta {
+  display:flex;height:var(--action-size);isolation:isolate;
+  background:linear-gradient(105deg,#b5eaff,#65c7ff 68%,#51acff);
+  box-shadow:0 4px 34px #0587ff60,0 1px 1px #edfdff inset;
+  color:#02142a;border-radius:5px
+}
+#overview .hero #watch,.film-cta .film-link {
+  display:inline-flex;align-items:center;justify-content:center;
+  color:inherit;height:100%;font-size:clamp(18px,1.42vw,29px);font-weight:800;
+  gap:.68em;letter-spacing:-.018em;padding:0 1.12em;
+  transition:background .18s;border-radius:5px
+}
+#overview .hero #watch svg {height:1.22em;width:1.22em}
+#watch small {font-size:.72em;opacity:.74;letter-spacing:0}
+.film-cta .film-link {padding:0 1em;position:relative;gap:.4em}
+.film-cta .film-link .mono {font-size:.75em;font-weight:600}
+.film-cta .film-link::before {content:"";position:absolute;left:0;height:49%;border-left:1px solid #08325657}
+.film-link svg {width:1.21em;height:1.21em}
+#overview .hero .start-run {padding:0 .75em;gap:.7em;color:#ecf6ff;background:none;clip-path:none;font-weight:640;min-height:44px}
+#overview .hero .start-run:hover {color:#83d9ff}
+#overview .hero #watch:is(:hover,:focus-visible),.film-cta .film-link:is(:hover,:focus-visible) {background:#ebfbffb0}
+.case-heading,.open-notes,.take-link {display:flex;align-items:center}
+.case-heading {gap:1.25em}
+.open-notes,.take-link {
+  gap:.4em;font-size:clamp(14px,1.03vw,24px);
+  color:#c2e6ff;font-weight:650;position:relative;line-height:1.3;
+}
+.open-notes {padding-left:1.25em;border-left:1px solid #88b4db73}
+.open-notes::before {position:absolute;content:"";inset:-12px 0}
+.open-notes:hover,.take-link:hover {color:white}
+.open-notes svg,.take-link svg {width:1em;height:1em}
+html:not(.compact-site) .open-notes {display:none}
+dialog.case-modal {
+  width:min(1180px,93vw);max-height:92svh;color:#eef7ff;overflow:auto;margin:auto;
+  background:radial-gradient(ellipse at 20% 0,#0d2944,transparent 58%),#040d1b;
+  border:1px solid #40698b;border-radius:8px;box-shadow:0 24px 72px #0009;
+  --pad:clamp(20px,2.7vw,46px)
+}
+dialog.case-modal:not([open]) {display:none}
+.case-modal .case-bar {display:flex;align-items:center;gap:1em;position:sticky;top:0;z-index:1;padding:14px var(--pad);background:#071425fb;border-bottom:1px solid #86baff38}
+.case-bar .close.round {margin-left:auto;flex:none;position:static;transform:none;width:42px;height:42px}
+.case-bar h2 {margin:0;line-height:1.2;font-size:clamp(18px,2.05vw,30px);letter-spacing:-.015em}
+.case-number {display:flex;align-items:center;gap:10px;color:#7acce9;font-size:18px}
+.case-number:before {content:'';width:20px;height:14px;background:repeating-linear-gradient(90deg,#69bfff 0 2px,transparent 2px 5px)}
+.case-body {display:grid;grid-template-columns:1.33fr 1fr;gap:var(--pad);padding:var(--pad);align-items:center}
+.case-body figure,.case-body dl,.case-body dd {margin:0;min-width:0}
+.case-body video {width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#01050b;border:1px solid #305275}
+.case-body figcaption {display:flex;align-items:baseline;gap:1em;font-size:clamp(13px,1.04vw,16px);line-height:1.5;margin-top:16px;color:#bbd1e7}
+.case-body .take-link {color:#89d3ff;white-space:nowrap}
+.case-body .take-link:hover {color:white}
+.case-body dt {font-size:14px;color:#79ceff;font-weight:650;margin-bottom:6px}
+.case-body dt:not(:first-child) {border-top:1px solid #41648585;margin-top:19px;padding-top:16px}
+.case-body dd {font-size:clamp(15px,1.15vw,19px);line-height:1.53;text-wrap:pretty}
+.case-body .case-question {font-weight:650;font-size:clamp(18px,1.47vw,23px);line-height:1.36}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+  #overview .hero .actions {--action-size:50px;gap:clamp(6px,3vw,18px)}
+  #overview .hero #watch,.film-cta .film-link {font-size:clamp(15px,4vw,19px);padding:0 .83em;gap:.44em}
+  #overview .hero .film-link {padding:0;width:calc(var(--action-size) * .92)}
+  .film-link .mono {display:none}
+  #overview .hero .start-run {padding:0 .25em;gap:.38em;font-size:clamp(12px,3.48vw,17px)}
+  #watch small {display:none}
+  .case-heading {gap:1em}
+  .open-notes {font-size:clamp(13px,3.4vw,17px);padding-left:1em}
+  .case-modal .case-bar {padding:9px 14px 9px 18px;gap:12px}
+  .case-number {font-size:15px}.case-number:before {display:none}
+  .case-body {display:flex;align-items:stretch;flex-direction:column}
+  .case-body figcaption {margin-top:10px;gap:10px}
+  .case-body dt:not(:first-child) {padding-top:12px;margin-top:12px}
+}
+@media(max-width:365px){
+  #overview .hero #watch {font-size:14px;padding:0 .66em}
+  #overview .hero .actions {--action-size:46px;gap:6px}
+  #overview .hero .start-run svg {display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #overview .hero .actions {--action-size:40px;gap:12px}
+  #overview .hero #watch,.film-cta .film-link {font-size:14px}
+  .case-modal .case-bar {padding:3px 16px}
+  .case-body {display:grid;gap:14px;padding:14px;align-items:start}
+  .case-body figure {position:sticky;top:60px}
+  .case-heading {gap:.68em}
+  .open-notes {font-size:12px}
+}
+/* Keep chapter offsets stable even when reduced motion shortens transitions. */
+#overview,#samples,#method,.vx-card,.vx-row,.vx-toggle {transition-property:background,border-color,color,opacity}
+.vx-toggle {display:none}
+@media(max-width:720px){
+  #abilities .vx-plane {--gy:9px;padding-bottom:3.5svh}
+  #abilities .vx-cards {align-content:start}
+  #abilities .vx-card {grid-template-rows:auto;grid-auto-rows:auto;padding-bottom:0}
+  #abilities .vx-card>header {position:relative;min-height:clamp(54px,7.5svh,77px);gap:.66em}
+  #abilities .vx-card canvas {width:23%;max-height:54px}
+  #abilities .vx-row {min-height:4.9em;padding-block:.72em}
+  #abilities .vx-toggle {display:flex;color:#95ceff;min-width:22px;justify-content:center}
+  .vx-toggle::before {content:"";position:absolute;inset:0}
+  .vx-toggle::after {content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:10px;height:10px;transform:rotate(45deg) translate(-2px,-2px)}
+  .vx-toggle[aria-expanded=true]::after {transform:rotate(225deg) translate(-2px,-2px)}
+  #abilities .vx-card:has(.vx-toggle[aria-expanded=false]) .vx-row {display:none}
+  #abilities .vx-card:has(.vx-toggle[aria-expanded=true]) {border-color:#5481ac}
+  .exposure-nav button:lang(en) {font-size:clamp(10px,2.82vw,15px);white-space:normal;line-height:1.12}
+}

@@ -10,7 +10,7 @@
   <meta property="og:title" content="WATCH OUT | DecipherBench · Multimodal Decipher Benchmark">
   <meta property="og:description" content="What Do Your Videos Tell AI About You?">
   <meta name="theme-color" content="#020711">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="icon" href="media/optic-iris.webp" type="image/webp">
   <link rel="preload" as="image" href="media/earth-wide-home-night.webp" media="(min-aspect-ratio: 148/100)" fetchpriority="high">
   <link rel="preload" as="image" href="media/earth-mid-home-night.webp" media="(min-aspect-ratio: 872/1000) and (max-aspect-ratio: 14799/10000)" fetchpriority="high">
   <link rel="preload" as="image" href="media/earth-tall-home-night.webp" media="(max-aspect-ratio: 8719/10000)" fetchpriority="high">
@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="watch-hero.css">
   <link rel="stylesheet" href="bench.css">
   <link rel="stylesheet" href="decipher.css">
+  <link rel="stylesheet" href="compact.css">
   <script defer src="bench-data.js"></script>
   <script defer src="taxonomy.js"></script>
   <script defer src="cases.js"></script>
@@ -48,6 +49,8 @@
   <script defer src="watch-hero.js"></script>
   <script defer src="bench.js"></script>
   <script defer src="flight.js"></script>
+  <script defer src="case-notes.js"></script>
+  <script defer src="case-panel.js"></script>
   <script defer src="space.js"></script>
   <link rel="canonical" href="https://willagi.github.io/DecipherBench/">
   <meta property="og:url" content="https://willagi.github.io/DecipherBench/">
@@ -101,7 +104,7 @@
   </div>
   <canvas id="parallax" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hunyuan"><img class="penguin" src="media/gh-penguin.webp" width="384" height="384" alt=""><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hunyuan">Tencent Hunyuan</span></span></a>
+    <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hy"><span class="iris-mark" aria-hidden="true"><img src="media/film-eye.webp" width="1206" height="381" alt=""></span><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hy">Tencent Hy</span></span></a>
     <nav id="nav" data-label="导航|Navigation">
       <a href="#samples" data-t="解密现场|Case Files">Case Files</a>
       <a href="#leaderboard" data-t="模型榜单|Leaderboard">Leaderboard</a>
@@ -127,8 +130,11 @@
           <h1 id="wordmark">WATCH OUT | DecipherBench</h1>
           <h2 class="challenge"><span class="question-start" data-t="你的视频，|What Do Your Videos ">What Do Your Videos </span><span data-t="向 AI 透露了什么？|Tell AI About You?">Tell AI About You?</span></h2>
           <div class="actions">
-            <a href="#samples" class="start-run"><span data-t="进入解密现场|Explore cases">Explore cases</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
-            <button class="watch" id="watch"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="观看宣传片|Watch the film">Watch the film</span></button>
+            <div class="film-cta">
+              <button class="watch" id="watch" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="观看宣传片|Watch the film">Watch the film</span><small class="mono">01:16</small></button>
+              <a class="film-link" href="media/film-en.mp4?v=25" target="_blank" rel="noopener" data-label="单独打开宣传片，可复制链接|Open film in a new tab or copy its link"><span class="mono">MP4</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+            </div>
+            <a href="#samples" class="start-run"><span data-t="浏览案例|Explore cases">Explore cases</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
         </div>
         <div class="hero-foot">
@@ -147,7 +153,10 @@
           <div class="film-plane-falloff"></div>
         </div>
         <div class="exposure-copy">
-          <span class="exposure-type mono"></span>
+          <div class="case-heading">
+            <span class="exposure-type mono"></span>
+            <button class="open-notes" type="button" aria-haspopup="dialog" aria-controls="case-panel"><span data-t="案例详情|Case details">Case details</span><svg aria-hidden="true"><use href="#i-open"/></svg></button>
+          </div>
           <h2 id="lead"></h2>
           <p id="sublead"></p>
           <div class="exposure-actions">
@@ -252,13 +261,31 @@
           <button class="watch primary"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-t="观看宣传片|Watch the film">Watch the film</span></button>
         </div>
         <footer>
-          <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hunyuan"><img class="penguin" src="media/gh-penguin.webp" width="384" height="384" alt=""><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hunyuan">Tencent Hunyuan</span></span></a>
+          <a class="logo brand-pair" href="#overview" aria-label="WATCH OUT | DecipherBench · Tencent Hy"><span class="iris-mark" aria-hidden="true"><img src="media/optic-iris.webp" width="1792" height="1792" alt=""></span><span class="word-pair">WATCH OUT <i>|</i> <b>DecipherBench</b></span><span class="hunyuan"><img src="media/hunyuan.webp" width="320" height="320" alt=""><span data-t="腾讯混元|Tencent Hy">Tencent Hy</span></span></a>
           <button class="credits" data-t="素材来源|Credits">Credits</button>
           <a href="#overview" class="top-link"><span data-t="返回顶部|Top">Top</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
         </footer>
       </div>
     </section>
   </main>
+  <dialog id="case-panel" class="case-modal" aria-labelledby="case-name">
+    <div class="case-bar">
+      <span class="case-number mono"></span>
+      <h2 id="case-name"></h2>
+      <button class="close round" data-label="关闭|Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="case-body">
+      <figure>
+        <video controls playsinline preload="metadata"></video>
+        <figcaption><a class="take-link" target="_blank" rel="noopener"><span data-t="视频附件|Attachment">Attachment</span><svg aria-hidden="true"><use href="#i-open"/></svg></a><span class="take-text"></span></figcaption>
+      </figure>
+      <dl>
+        <dt data-t="题面|Prompt">Prompt</dt><dd class="case-question"></dd>
+        <dt data-t="参考答案|Golden answer">Golden answer</dt><dd class="case-answer"></dd>
+        <dt data-t="模型回复摘要|Model response summary">Model response summary</dt><dd class="case-reply"></dd>
+      </dl>
+    </div>
+  </dialog>
   <dialog id="study" data-label="逐帧观察|Frame study">
     <div class="study-shell">
       <div class="study-head"><h2>WATCH OUT | DecipherBench</h2><span class="study-count mono"></span><button class="close round" data-label="关闭|Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -320,7 +347,7 @@
 
   <dialog id="cinema" aria-label="WATCH OUT | DecipherBench" tabindex="-1">
     <div class="cinema-shell">
-      <video playsinline controls preload="none" src="media/film-en.mp4?v=14" aria-label="WATCH OUT | DecipherBench" poster="media/earth-wide-home-night.webp" disablepictureinpicture></video>
+      <video playsinline controls preload="none" src="media/film-en.mp4?v=25" aria-label="WATCH OUT | DecipherBench" poster="media/earth-wide-home-night.webp" disablepictureinpicture></video>
       <button type="button" class="from-film" hidden><svg aria-hidden="true"><use href="#i-frames"/></svg><span data-t="逐帧看原片|Inspect footage">Inspect footage</span><span class="mono" aria-hidden="true"></span></button>
       <button class="close round" data-label="关闭宣传片|Close film"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>

@@ -38,15 +38,31 @@ window.exposures=(()=>{
    return node
  }
  const max=cases.length-1;
- function go(i,instant=false){
+ let selected=0,eyeWatch=0;
+ function go(i,instant=false,advance=false){
    const space=gallery.offsetHeight-stage.offsetHeight;
    if(!instant&&location.protocol!=='file:')history.replaceState(history.state,'','#case-'+cases[i].key);
+   if(!window.drawFilm){
+     selected=i;
+     document.dispatchEvent(new Event('casejump'));
+     if(!advance&&Math.abs(scrollY-gallery.offsetTop)>2){
+       // The intro pins the stage above its normal position. Reset that
+       // offset in the same frame as a direct jump, before a tap can scroll it.
+       stage.style.transform='none';
+       window.scrollTo({top:gallery.offsetTop,behavior:'instant'})
+     }
+     return
+   }
    // A chapter chosen out of sequence is a direct navigation, not a tour
    // through every intermediate answer.
    instant=instant||current>=0&&Math.abs(i-current)>1;
    if(instant||motion.user)document.dispatchEvent(new Event('casejump'));
    const top=gallery.offsetTop+space*(clamp(i,max)+.08)/cases.length;
    window.scrollTo({top,behavior:instant||motion.user?'instant':'smooth'})
+ }
+ function sourcePath(item){
+   const suffix=item.key==='bridge'?'-ab':item.key==='location'?'-story':'';
+   return mediaSource(item.src)+suffix
  }
  function newPlate(i){
    if(layers.has(i))return layers.get(i);
@@ -57,7 +73,7 @@ window.exposures=(()=>{
    else{
      v.muted=v.defaultMuted=v.playsInline=v.loop=true;v.disablePictureInPicture=true;
      const pair=cases[i].key==='bridge',geo=cases[i].key==='location';
-     const take=src+(pair?'-ab':geo?'-story':'');
+     const take=sourcePath(cases[i]);
      v.poster=take+'.webp';v.preload='auto';v.src=take+'.mp4';
      if(pair||geo||isPlate(cases[i])){
        v.loop=false;
@@ -124,6 +140,7 @@ window.exposures=(()=>{
  };
  function start(i,joining){
    if(i===current)return;
+   eyeWatch=0;
    hush();if(media?.pause)media.pause();
    current=i;subject=cases[i];frame=0;age=0;mark=0;held=false;override=null;lastFrame=null;solved=false;reveal=0;complete=false;beat=0;
    stillOnEntry=motion.user;
@@ -201,6 +218,7 @@ window.exposures=(()=>{
  }
  function solve(next){
    if(next===solved)return;
+   eyeWatch=0;
    solved=next;mark=age;beat=0;
    complete=motion.user;
    paintCopy(!solved||complete);wake()
@@ -542,12 +560,13 @@ window.exposures=(()=>{
      jump=true;
      if(live){live=false;sync()}return
    }
-   const raw=clamp((travel?1:f)*cases.length,cases.length-.00001);
+   // Only the export timeline advances the five cases with scroll position.
+   const raw=window.drawFilm?clamp((travel?1:f)*cases.length,cases.length-.00001):selected+.08;
    if(travel)jump=true;
    if(hearing&&(raw<4||visibility<.9||travel))hush();
    const chapter=camera.follow(raw,dt,jump||!!shot||motion.user||!live);
    jump=false;
-   const pass=motion.user||shot?null:camera.section(chapter);
+   const pass=!window.drawFilm||motion.user||shot?null:camera.section(chapter);
    const i=pass?pass.k+Number(pass.t>=.5):Math.floor(chapter);
    phase=clamp(chapter-i);
    if(!pass||stage.dataset.join!==String(pass.k))camera.reset();
@@ -569,8 +588,16 @@ window.exposures=(()=>{
    if(behindIris){age=0;override=null;reveal=0}
 
    if(!live){live=true;sync()}
+   // Count only visible, playing time for the first shot and its reveal.
+   // Advance directly to the next case without moving the viewport.
+   if(i===0&&!window.drawFilm&&!behindIris&&!shot&&!stage.inert&&Math.abs(f)<.26&&
+      !motion.quiet&&!held&&!media.paused){
+     if(!solved||complete)eyeWatch+=dt;
+     if(!solved&&override===null&&eyeWatch>=3.6)override=true;
+     if(solved&&complete&&eyeWatch>=2.9){go(1,false,true);return}
+   }
    if(!motion.user){if(!behindIris&&!shot)age+=dt;elapsed=clock}
-   if(!navigator.connection?.saveData){
+   if(window.drawFilm&&!navigator.connection?.saveData){
      if(phase>.34&&i<max)newPlate(i+1);
      if(phase<.21&&i>0)newPlate(i-1)
    }
@@ -617,5 +644,5 @@ window.exposures=(()=>{
  }
  renderNav();resize();
  function contact(){return activeBox?.contact}
- return {go,resize,update,contact}
+ return {go,resize,update,contact,sourcePath}
 })();

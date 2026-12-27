@@ -5,7 +5,19 @@ window.watchBoard=(()=>{
  if(['#leaderboard','#abilities','#privacy','#method'].includes(location.hash)&&document.readyState!=='complete'){
    const html=document.documentElement;
    html.setAttribute('data-board-entry','');
-   addEventListener('load',()=>requestAnimationFrame(()=>html.removeAttribute('data-board-entry')),{once:true})
+   // A reload can restore a pixel offset from a different language.
+   const anchor=location.hash;
+   const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+   if(reload)history.scrollRestoration='manual';
+   addEventListener('load',()=>requestAnimationFrame(()=>{
+     if(reload){
+       history.scrollRestoration='auto';
+       if(location.hash===anchor&&!document.querySelector('dialog[open]')){
+         document.querySelector(anchor)?.scrollIntoView({behavior:'instant'})
+       }
+     }
+     html.removeAttribute('data-board-entry')
+   }),{once:true})
  }
  const data=window.watchBench, models=data.leaderboard;
  const root=$('.lb-camera'), el=s=>$(s,root);
